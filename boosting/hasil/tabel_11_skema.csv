@@ -1,0 +1,12 @@
+skema,nama,sumber,accuracy,recall,precision,f1
+1,ResNet18 + XGBoost,notebook 05,88.86,85.16,84.96,85.06
+2,ResNet18 + LightGBM,notebook 05,86.63,82.05,81.98,82.01
+3,Xception + XGBoost,notebook 05,86.63,80.52,81.65,81.08
+4,Xception + LightGBM,notebook 05,87.47,82.11,82.94,82.52
+5,ResNet50 + XGBoost,notebook 05,87.74,83.16,83.45,83.3
+6,ResNet50 + LightGBM,notebook 05,88.3,84.29,84.18,84.23
+7,ResNet18 (CNN),notebook 03,89.14,86.73,85.65,86.19
+8,Xception (CNN),notebook 03,88.58,84.11,84.35,84.23
+9,ResNet50 (CNN),notebook 03,87.47,84.45,83.21,83.83
+10,Statistik + XGBoost,notebook 05,90.53,86.21,87.12,86.67
+11,Statistik + LightGBM,notebook 05,88.86,83.3,84.67,83.98

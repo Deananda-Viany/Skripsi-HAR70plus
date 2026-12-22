@@ -1,0 +1,14 @@
+skema,nama,label,kelas,precision,recall,f1,support
+1,ResNet-18 + XGBoost,3,shuffling,68.18,71.43,69.77,63
+2,ResNet-18 + LightGBM,3,shuffling,62.12,65.08,63.57,63
+3,Xception + XGBoost,3,shuffling,63.16,57.14,60.0,63
+4,Xception + LightGBM,3,shuffling,65.0,61.9,63.41,63
+5,ResNet-50 + XGBoost,3,shuffling,65.62,66.67,66.14,63
+6,ResNet-50 + LightGBM,3,shuffling,65.67,69.84,67.69,63
+7,ResNet-18,3,shuffling,66.67,79.37,72.46,63
+8,Xception,3,shuffling,67.74,66.67,67.2,63
+9,ResNet-50,3,shuffling,63.01,73.02,67.65,63
+10,Statistik + XGBoost,3,shuffling,74.58,69.84,72.13,63
+11,Statistik + LightGBM,3,shuffling,70.91,61.9,66.1,63
+12,Baseline XGBoost,3,shuffling,75.61,49.21,59.62,63
+13,Baseline LightGBM,3,shuffling,69.23,42.86,52.94,63

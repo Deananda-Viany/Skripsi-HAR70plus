@@ -1,0 +1,407 @@
+
+==============================================================================
+PERSIAPAN
+==============================================================================
+Waktu jalan : 2026-11-23 19:20:22
+MODE_UJI    : False
+Python 3.12.1 | numpy 2.1.3 | pandas 2.2.3 | scikit-learn 1.6.1 | xgboost 3.4.1 | lightgbm 4.7.0
+Skema       : [1, 2, 3, 4, 5, 6, 10, 11]
+Grid        : n_estimators [100, 1024], max_depth [3, 5], learning_rate [0.1, 0.3, 0.5] -> 12 kombinasi
+Validasi    : 10-fold stratified cross-validation pada data train (random_state 42)
+Thread      : 8
+
+==============================================================================
+LANGKAH 1. MEMUAT FITUR
+==============================================================================
+  cnn_final/fitur_gap/gap_index.csv: urutan segmen_id, kelas, subset sama dengan split_har70.csv
+  fitur_statistik/fitur_statistik.csv: urutan segmen_id, kelas, subset sama dengan split_har70.csv
+
+  Fitur ResNet18 : 2402 x  512 | NaN 0 | tak hingga 0
+  Fitur Xception : 2402 x 2048 | NaN 0 | tak hingga 0
+  Fitur ResNet50 : 2402 x 2048 | NaN 0 | tak hingga 0
+  Fitur statistik: 2402 x  190 | NaN 0 | tak hingga 0
+
+Jumlah segmen per kelas dan subset:
+subset     train  val  test  total
+kelas                             
+walking      581  125   124    830
+shuffling    297   64    63    424
+standing     804  172   172   1148
+total       1682  361   359   2402
+
+==============================================================================
+LANGKAH 2. PEMBAGIAN 10 FOLD PADA DATA TRAIN
+==============================================================================
+Jumlah segmen per fold dan kelas (bagian yang dinilai pada fold tersebut):
+fold         1    2    3    4    5    6    7    8    9   10  total
+kelas                                                             
+walking     58   59   58   58   58   58   58   58   58   58    581
+shuffling   30   29   29   29   30   30   30   30   30   30    297
+standing    81   81   81   81   80   80   80   80   80   80    804
+total      169  169  168  168  168  168  168  168  168  168   1682
+
+==============================================================================
+LANGKAH 3. GRID SEARCH + 10-FOLD CROSS-VALIDATION (data train)
+==============================================================================
+
+Skema 1: ResNet18 + XGBoost (512 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 0 min 50 s (total skema 0 min 50 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 0 min 35 s (total skema 1 min 24 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 0 min 29 s (total skema 1 min 54 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 0 min 59 s (total skema 2 min 52 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 0 min 36 s (total skema 3 min 28 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 0 min 30 s (total skema 3 min 58 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1           100          5            0.1        89.50      2.74       ya
+         2          1024          5            0.1        89.35      2.95         
+         3          1024          5            0.3        89.31      2.71         
+         4          1024          5            0.5        89.31      2.46         
+         5           100          5            0.5        89.28      2.23         
+         6           100          3            0.1        89.27      2.68         
+         7           100          5            0.3        89.27      2.75         
+         8          1024          3            0.5        89.26      2.04         
+         9           100          3            0.5        89.25      2.16         
+        10          1024          3            0.3        89.08      2.36         
+        11          1024          3            0.1        89.03      2.65         
+        12           100          3            0.3        88.93      2.77         
+Terpilih: n_estimators 100, max_depth 5, learning_rate 0.1 | F1 CV 89.50 ± 2.74
+
+Skema 2: ResNet18 + LightGBM (512 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 0 min 26 s (total skema 0 min 26 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 0 min 15 s (total skema 0 min 41 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 0 min 12 s (total skema 0 min 53 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 0 min 32 s (total skema 1 min 26 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 0 min 17 s (total skema 1 min 43 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 0 min 14 s (total skema 1 min 57 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1           100          5            0.1        89.12      2.96       ya
+         2          1024          3            0.1        89.11      2.48         
+         3          1024          5            0.1        89.11      2.64         
+         4          1024          3            0.3        89.02      2.81         
+         5           100          5            0.3        88.82      2.75         
+         6          1024          5            0.3        88.81      3.16         
+         7           100          3            0.5        88.72      3.22         
+         8           100          3            0.3        88.71      3.03         
+         9           100          3            0.1        88.62      2.43         
+        10           100          5            0.5        88.56      2.81         
+        11          1024          3            0.5        88.54      2.90         
+        12          1024          5            0.5        88.06      2.59         
+Terpilih: n_estimators 100, max_depth 5, learning_rate 0.1 | F1 CV 89.12 ± 2.96
+
+Skema 3: Xception + XGBoost (2048 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 2 min 17 s (total skema 2 min 17 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 1 min 30 s (total skema 3 min 47 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 1 min 21 s (total skema 5 min 8 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 2 min 27 s (total skema 7 min 36 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 1 min 34 s (total skema 9 min 9 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 1 min 23 s (total skema 10 min 33 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1          1024          3            0.5        95.18      2.04       ya
+         2           100          3            0.1        95.11      1.93         
+         3          1024          5            0.1        95.11      1.59         
+         4          1024          3            0.1        95.10      2.04         
+         5           100          3            0.5        95.10      2.07         
+         6           100          5            0.1        95.03      1.66         
+         7          1024          3            0.3        95.01      1.66         
+         8           100          5            0.5        94.99      1.92         
+         9          1024          5            0.5        94.99      1.92         
+        10          1024          5            0.3        94.97      1.55         
+        11           100          5            0.3        94.95      1.68         
+        12           100          3            0.3        94.85      1.79         
+Terpilih: n_estimators 1024, max_depth 3, learning_rate 0.5 | F1 CV 95.18 ± 2.04
+
+Skema 4: Xception + LightGBM (2048 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 0 min 56 s (total skema 0 min 56 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 0 min 40 s (total skema 1 min 36 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 0 min 37 s (total skema 2 min 13 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 1 min 10 s (total skema 3 min 23 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 0 min 44 s (total skema 4 min 8 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 0 min 40 s (total skema 4 min 47 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1           100          5            0.5        95.46      1.59       ya
+         2          1024          5            0.5        95.46      1.59         
+         3          1024          5            0.3        95.46      1.75         
+         4           100          5            0.3        95.39      1.73         
+         5          1024          3            0.1        95.25      2.11         
+         6          1024          5            0.1        95.22      1.57         
+         7           100          5            0.1        95.20      1.88         
+         8           100          3            0.3        95.14      1.98         
+         9           100          3            0.1        95.07      1.91         
+        10          1024          3            0.3        95.04      2.00         
+        11           100          3            0.5        94.71      1.53         
+        12          1024          3            0.5        94.71      1.53         
+Terpilih: n_estimators 100, max_depth 5, learning_rate 0.5 | F1 CV 95.46 ± 1.59 | 2 kombinasi seri, aturan seri dipakai
+
+Skema 5: ResNet50 + XGBoost (2048 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 2 min 18 s (total skema 2 min 18 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 1 min 32 s (total skema 3 min 50 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 1 min 22 s (total skema 5 min 12 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 2 min 28 s (total skema 7 min 40 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 1 min 34 s (total skema 9 min 14 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 1 min 24 s (total skema 10 min 38 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1          1024          5            0.1        95.27      0.84       ya
+         2           100          5            0.1        94.83      1.18         
+         3           100          3            0.3        94.79      0.55         
+         4          1024          3            0.1        94.79      0.37         
+         5          1024          3            0.3        94.70      0.69         
+         6           100          3            0.1        94.54      0.72         
+         7          1024          5            0.3        94.53      1.05         
+         8           100          3            0.5        94.48      0.58         
+         9          1024          3            0.5        94.48      0.81         
+        10           100          5            0.5        94.47      0.99         
+        11           100          5            0.3        94.45      1.14         
+        12          1024          5            0.5        94.41      1.06         
+Terpilih: n_estimators 1024, max_depth 5, learning_rate 0.1 | F1 CV 95.27 ± 0.84
+
+Skema 6: ResNet50 + LightGBM (2048 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 0 min 45 s (total skema 0 min 45 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 0 min 29 s (total skema 1 min 15 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 0 min 27 s (total skema 1 min 41 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 0 min 59 s (total skema 2 min 41 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 0 min 34 s (total skema 3 min 15 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 0 min 29 s (total skema 3 min 43 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1          1024          5            0.1        94.79      1.46       ya
+         2           100          5            0.3        94.77      1.24         
+         3          1024          5            0.3        94.77      1.24         
+         4           100          5            0.1        94.54      1.38         
+         5           100          5            0.5        94.48      0.91         
+         6          1024          5            0.5        94.48      0.91         
+         7          1024          3            0.1        94.45      1.23         
+         8           100          3            0.5        94.42      1.19         
+         9          1024          3            0.5        94.42      1.19         
+        10           100          3            0.3        94.39      0.59         
+        11           100          3            0.1        94.32      0.93         
+        12          1024          3            0.3        94.30      0.87         
+Terpilih: n_estimators 1024, max_depth 5, learning_rate 0.1 | F1 CV 94.79 ± 1.46
+
+Skema 10: Statistik + XGBoost (190 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 0 min 34 s (total skema 0 min 34 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 0 min 23 s (total skema 0 min 57 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 0 min 21 s (total skema 1 min 18 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 0 min 38 s (total skema 1 min 56 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 0 min 24 s (total skema 2 min 19 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 0 min 21 s (total skema 2 min 40 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1          1024          3            0.5        88.23      2.52       ya
+         2          1024          5            0.5        87.94      2.35         
+         3           100          3            0.5        87.90      3.04         
+         4           100          5            0.5        87.72      2.73         
+         5          1024          3            0.1        87.71      3.18         
+         6          1024          5            0.3        87.62      3.07         
+         7           100          5            0.3        87.57      3.00         
+         8           100          3            0.3        87.32      3.18         
+         9          1024          3            0.3        87.29      3.37         
+        10          1024          5            0.1        87.18      3.79         
+        11           100          3            0.1        87.13      2.78         
+        12           100          5            0.1        86.46      3.64         
+Terpilih: n_estimators 1024, max_depth 3, learning_rate 0.5 | F1 CV 88.23 ± 2.52
+
+Skema 11: Statistik + LightGBM (190 fitur)
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 0 min 24 s (total skema 0 min 24 s)
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 0 min 14 s (total skema 0 min 38 s)
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 0 min 11 s (total skema 0 min 49 s)
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 0 min 29 s (total skema 1 min 18 s)
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 0 min 15 s (total skema 1 min 33 s)
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 0 min 12 s (total skema 1 min 45 s)
+ peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd terpilih
+         1          1024          3            0.5        87.65      3.20       ya
+         2          1024          3            0.3        87.59      3.41         
+         3          1024          5            0.5        87.47      2.96         
+         4           100          5            0.1        87.44      3.19         
+         5          1024          5            0.3        87.34      3.47         
+         6          1024          3            0.1        87.33      3.09         
+         7           100          3            0.5        87.24      3.49         
+         8           100          3            0.3        87.23      3.09         
+         9           100          5            0.5        87.08      2.93         
+        10          1024          5            0.1        87.05      3.40         
+        11           100          3            0.1        86.97      3.31         
+        12           100          5            0.3        86.69      3.55         
+Terpilih: n_estimators 1024, max_depth 3, learning_rate 0.5 | F1 CV 87.65 ± 3.20
+
+Grid search selesai dalam 40 min 2 s.
+
+==============================================================================
+LANGKAH 4. PELATIHAN MODEL FINAL
+==============================================================================
+  Skema  1 ResNet18 + XGBoost    : latih 1.91 s | acc train 100.00, val 90.58, test 88.86
+  Skema  2 ResNet18 + LightGBM   : latih 1.17 s | acc train 100.00, val 91.14, test 86.63
+  Skema  3 Xception + XGBoost    : latih 8.55 s | acc train 100.00, val 89.20, test 86.63
+  Skema  4 Xception + LightGBM   : latih 1.29 s | acc train 100.00, val 90.30, test 87.47
+  Skema  5 ResNet50 + XGBoost    : latih 16.02 s | acc train 100.00, val 87.26, test 87.74
+  Skema  6 ResNet50 + LightGBM   : latih 6.17 s | acc train 100.00, val 88.09, test 88.30
+  Skema 10 Statistik + XGBoost   : latih 2.19 s | acc train 100.00, val 93.07, test 90.53
+  Skema 11 Statistik + LightGBM  : latih 1.18 s | acc train 100.00, val 93.07, test 88.86
+
+==============================================================================
+LANGKAH 5. EVALUASI
+==============================================================================
+
+Hyperparameter terpilih (F1 CV = rata-rata ± SD atas fold, data train):
+ skema                 nama classifier  jumlah_fitur  n_estimators  max_depth  learning_rate num_leaves  f1_cv_rata2  f1_cv_sd
+     1   ResNet18 + XGBoost    XGBoost           512           100          5            0.1          -        89.50      2.74
+     2  ResNet18 + LightGBM   LightGBM           512           100          5            0.1         32        89.12      2.96
+     3   Xception + XGBoost    XGBoost          2048          1024          3            0.5          -        95.18      2.04
+     4  Xception + LightGBM   LightGBM          2048           100          5            0.5         32        95.46      1.59
+     5   ResNet50 + XGBoost    XGBoost          2048          1024          5            0.1          -        95.27      0.84
+     6  ResNet50 + LightGBM   LightGBM          2048          1024          5            0.1         32        94.79      1.46
+    10  Statistik + XGBoost    XGBoost           190          1024          3            0.5          -        88.23      2.52
+    11 Statistik + LightGBM   LightGBM           190          1024          3            0.5          8        87.65      3.20
+
+Accuracy train, validation, test (%):
+ skema                 nama  train_acc  val_acc  test_acc
+     1   ResNet18 + XGBoost      100.0    90.58     88.86
+     2  ResNet18 + LightGBM      100.0    91.14     86.63
+     3   Xception + XGBoost      100.0    89.20     86.63
+     4  Xception + LightGBM      100.0    90.30     87.47
+     5   ResNet50 + XGBoost      100.0    87.26     87.74
+     6  ResNet50 + LightGBM      100.0    88.09     88.30
+    10  Statistik + XGBoost      100.0    93.07     90.53
+    11 Statistik + LightGBM      100.0    93.07     88.86
+
+Metrik data test (%):
+ skema                 nama  accuracy  recall  precision    f1
+     1   ResNet18 + XGBoost     88.86   85.16      84.96 85.06
+     2  ResNet18 + LightGBM     86.63   82.05      81.98 82.01
+     3   Xception + XGBoost     86.63   80.52      81.65 81.08
+     4  Xception + LightGBM     87.47   82.11      82.94 82.52
+     5   ResNet50 + XGBoost     87.74   83.16      83.45 83.30
+     6  ResNet50 + LightGBM     88.30   84.29      84.18 84.23
+    10  Statistik + XGBoost     90.53   86.21      87.12 86.67
+    11 Statistik + LightGBM     88.86   83.30      84.67 83.98
+
+Metrik per kelas pada data test (%):
+ skema                 nama  label     kelas  precision  recall    f1  support
+     1   ResNet18 + XGBoost      1   walking      92.44   88.71 90.53      124
+     1   ResNet18 + XGBoost      3 shuffling      68.18   71.43 69.77       63
+     1   ResNet18 + XGBoost      6  standing      94.25   95.35 94.80      172
+     2  ResNet18 + LightGBM      1   walking      90.68   86.29 88.43      124
+     2  ResNet18 + LightGBM      3 shuffling      62.12   65.08 63.57       63
+     2  ResNet18 + LightGBM      6  standing      93.14   94.77 93.95      172
+     3   Xception + XGBoost      1   walking      90.08   87.90 88.98      124
+     3   Xception + XGBoost      3 shuffling      63.16   57.14 60.00       63
+     3   Xception + XGBoost      6  standing      91.71   96.51 94.05      172
+     4  Xception + LightGBM      1   walking      91.60   87.90 89.71      124
+     4  Xception + LightGBM      3 shuffling      65.00   61.90 63.41       63
+     4  Xception + LightGBM      6  standing      92.22   96.51 94.32      172
+     5   ResNet50 + XGBoost      1   walking      91.45   86.29 88.80      124
+     5   ResNet50 + XGBoost      3 shuffling      65.62   66.67 66.14       63
+     5   ResNet50 + XGBoost      6  standing      93.26   96.51 94.86      172
+     6  ResNet50 + LightGBM      1   walking      93.10   87.10 90.00      124
+     6  ResNet50 + LightGBM      3 shuffling      65.67   69.84 67.69       63
+     6  ResNet50 + LightGBM      6  standing      93.75   95.93 94.83      172
+    10  Statistik + XGBoost      1   walking      91.87   91.13 91.50      124
+    10  Statistik + XGBoost      3 shuffling      74.58   69.84 72.13       63
+    10  Statistik + XGBoost      6  standing      94.92   97.67 96.28      172
+    11 Statistik + LightGBM      1   walking      88.19   90.32 89.24      124
+    11 Statistik + LightGBM      3 shuffling      70.91   61.90 66.10       63
+    11 Statistik + LightGBM      6  standing      94.92   97.67 96.28      172
+
+Waktu latih model final dan waktu uji data test:
+ skema                 nama  waktu_latih_detik  waktu_uji_total_detik  waktu_uji_per_segmen_ms  jumlah_segmen_test
+     1   ResNet18 + XGBoost             1.9123                 0.0012                   0.0034                 359
+     2  ResNet18 + LightGBM             1.1692                 0.0012                   0.0034                 359
+     3   Xception + XGBoost             8.5526                 0.0020                   0.0055                 359
+     4  Xception + LightGBM             1.2882                 0.0017                   0.0046                 359
+     5   ResNet50 + XGBoost            16.0224                 0.0027                   0.0076                 359
+     6  ResNet50 + LightGBM             6.1722                 0.0023                   0.0064                 359
+    10  Statistik + XGBoost             2.1939                 0.0021                   0.0060                 359
+    11 Statistik + LightGBM             1.1828                 0.0025                   0.0070                 359
+
+==============================================================================
+GAMBAR CONFUSION MATRIX
+==============================================================================
+  boosting/gambar/cm_skema01.png
+  boosting/gambar/cm_skema02.png
+  boosting/gambar/cm_skema03.png
+  boosting/gambar/cm_skema04.png
+  boosting/gambar/cm_skema05.png
+  boosting/gambar/cm_skema06.png
+  boosting/gambar/cm_skema10.png
+  boosting/gambar/cm_skema11.png
+
+==============================================================================
+TABEL GABUNGAN 11 SKEMA (data test)
+==============================================================================
+  Skema 7 ResNet18: metrik dari prediksi_ResNet18.csv vs tabel_IV_test.csv -> selisih maks 0.00
+  Skema 8 Xception: metrik dari prediksi_Xception.csv vs tabel_IV_test.csv -> selisih maks 0.00
+  Skema 9 ResNet50: metrik dari prediksi_ResNet50.csv vs tabel_IV_test.csv -> selisih maks 0.00
+
+ skema                 nama      sumber  accuracy  recall  precision    f1
+     1   ResNet18 + XGBoost notebook 05     88.86   85.16      84.96 85.06
+     2  ResNet18 + LightGBM notebook 05     86.63   82.05      81.98 82.01
+     3   Xception + XGBoost notebook 05     86.63   80.52      81.65 81.08
+     4  Xception + LightGBM notebook 05     87.47   82.11      82.94 82.52
+     5   ResNet50 + XGBoost notebook 05     87.74   83.16      83.45 83.30
+     6  ResNet50 + LightGBM notebook 05     88.30   84.29      84.18 84.23
+     7       ResNet18 (CNN) notebook 03     89.14   86.73      85.65 86.19
+     8       Xception (CNN) notebook 03     88.58   84.11      84.35 84.23
+     9       ResNet50 (CNN) notebook 03     87.47   84.45      83.21 83.83
+    10  Statistik + XGBoost notebook 05     90.53   86.21      87.12 86.67
+    11 Statistik + LightGBM notebook 05     88.86   83.30      84.67 83.98
+
+==============================================================================
+LANGKAH 6. ABLASI coef_sum (skema 10 dan 11)
+==============================================================================
+Kolom dibuang: ['back_x_coef_sum', 'back_y_coef_sum', 'back_z_coef_sum', 'thigh_x_coef_sum', 'thigh_y_coef_sum', 'thigh_z_coef_sum']
+ skema                 nama                      fitur  train_acc  val_acc  test_acc  test_recall  test_precision  test_f1
+    10  Statistik + XGBoost    190 fitur (hasil utama)      100.0    93.07     90.53        86.21           87.12    86.67
+    10  Statistik + XGBoost 184 fitur (tanpa coef_sum)      100.0    91.69     90.81        87.08           87.68    87.38
+    11 Statistik + LightGBM    190 fitur (hasil utama)      100.0    93.07     88.86        83.30           84.67    83.98
+    11 Statistik + LightGBM 184 fitur (tanpa coef_sum)      100.0    92.80     88.86        83.56           84.81    84.18
+
+==============================================================================
+GRAFIK METRIK DATA TEST
+==============================================================================
+  boosting/gambar/metrik_test.png
+
+==============================================================================
+LANGKAH 7. KELUARAN
+==============================================================================
+  boosting/hasil/ablasi_coef_sum.csv
+  boosting/hasil/akurasi_train_val_test.csv
+  boosting/hasil/confusion_matrix.csv
+  boosting/hasil/cv_per_fold.csv
+  boosting/hasil/fold_cv.csv
+  boosting/hasil/grid_cv_skema01.csv
+  boosting/hasil/grid_cv_skema02.csv
+  boosting/hasil/grid_cv_skema03.csv
+  boosting/hasil/grid_cv_skema04.csv
+  boosting/hasil/grid_cv_skema05.csv
+  boosting/hasil/grid_cv_skema06.csv
+  boosting/hasil/grid_cv_skema10.csv
+  boosting/hasil/grid_cv_skema11.csv
+  boosting/hasil/metrik_per_kelas_test.csv
+  boosting/hasil/metrik_test.csv
+  boosting/hasil/parameter_terpilih.csv
+  boosting/hasil/prediksi_test_skema01.csv
+  boosting/hasil/prediksi_test_skema02.csv
+  boosting/hasil/prediksi_test_skema03.csv
+  boosting/hasil/prediksi_test_skema04.csv
+  boosting/hasil/prediksi_test_skema05.csv
+  boosting/hasil/prediksi_test_skema06.csv
+  boosting/hasil/prediksi_test_skema10.csv
+  boosting/hasil/prediksi_test_skema11.csv
+  boosting/hasil/tabel_11_skema.csv
+  boosting/hasil/waktu_latih_uji.csv
+  boosting/gambar/cm_skema01.png
+  boosting/gambar/cm_skema02.png
+  boosting/gambar/cm_skema03.png
+  boosting/gambar/cm_skema04.png
+  boosting/gambar/cm_skema05.png
+  boosting/gambar/cm_skema06.png
+  boosting/gambar/cm_skema10.png
+  boosting/gambar/cm_skema11.png
+  boosting/gambar/metrik_test.png
+  log/05_output.txt
+
+Selesai dalam 40 min 46 s.
+
+==============================================================================
+CONFUSION MATRIX SKEMA 7–9 (CNN sebagai classifier)
+==============================================================================
+  boosting/gambar/cm_skema07.png
+  boosting/gambar/cm_skema08.png
+  boosting/gambar/cm_skema09.png
+Tersimpan: /Users/deanandavianymanalu/Downloads/SKRIPSI/Skripsi-HAR70+/boosting/gambar/metrik_test.png

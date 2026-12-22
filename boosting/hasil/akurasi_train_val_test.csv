@@ -1,0 +1,9 @@
+skema,nama,train_acc,val_acc,test_acc
+1,ResNet18 + XGBoost,100.0,90.58,88.86
+2,ResNet18 + LightGBM,100.0,91.14,86.63
+3,Xception + XGBoost,100.0,89.2,86.63
+4,Xception + LightGBM,100.0,90.3,87.47
+5,ResNet50 + XGBoost,100.0,87.26,87.74
+6,ResNet50 + LightGBM,100.0,88.09,88.3
+10,Statistik + XGBoost,100.0,93.07,90.53
+11,Statistik + LightGBM,100.0,93.07,88.86

@@ -1,0 +1,10 @@
+aktual,walking,shuffling,standing,subset
+walking,487,93,1,Training
+shuffling,16,269,12,Training
+standing,0,25,779,Training
+walking,103,21,1,Validation
+shuffling,5,56,3,Validation
+standing,0,5,167,Validation
+walking,106,17,1,Test
+shuffling,5,50,8,Test
+standing,0,8,164,Test

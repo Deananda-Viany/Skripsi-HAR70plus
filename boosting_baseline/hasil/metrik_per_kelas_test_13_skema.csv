@@ -1,0 +1,40 @@
+skema,nama,label,kelas,precision,recall,f1,support
+1,ResNet-18 + XGBoost,1,walking,92.44,88.71,90.53,124
+1,ResNet-18 + XGBoost,3,shuffling,68.18,71.43,69.77,63
+1,ResNet-18 + XGBoost,6,standing,94.25,95.35,94.8,172
+2,ResNet-18 + LightGBM,1,walking,90.68,86.29,88.43,124
+2,ResNet-18 + LightGBM,3,shuffling,62.12,65.08,63.57,63
+2,ResNet-18 + LightGBM,6,standing,93.14,94.77,93.95,172
+3,Xception + XGBoost,1,walking,90.08,87.9,88.98,124
+3,Xception + XGBoost,3,shuffling,63.16,57.14,60.0,63
+3,Xception + XGBoost,6,standing,91.71,96.51,94.05,172
+4,Xception + LightGBM,1,walking,91.6,87.9,89.71,124
+4,Xception + LightGBM,3,shuffling,65.0,61.9,63.41,63
+4,Xception + LightGBM,6,standing,92.22,96.51,94.32,172
+5,ResNet-50 + XGBoost,1,walking,91.45,86.29,88.8,124
+5,ResNet-50 + XGBoost,3,shuffling,65.62,66.67,66.14,63
+5,ResNet-50 + XGBoost,6,standing,93.26,96.51,94.86,172
+6,ResNet-50 + LightGBM,1,walking,93.1,87.1,90.0,124
+6,ResNet-50 + LightGBM,3,shuffling,65.67,69.84,67.69,63
+6,ResNet-50 + LightGBM,6,standing,93.75,95.93,94.83,172
+7,ResNet-18,1,walking,95.5,85.48,90.21,124
+7,ResNet-18,3,shuffling,66.67,79.37,72.46,63
+7,ResNet-18,6,standing,94.8,95.35,95.07,172
+8,Xception,1,walking,91.06,90.32,90.69,124
+8,Xception,3,shuffling,67.74,66.67,67.2,63
+8,Xception,6,standing,94.25,95.35,94.8,172
+9,ResNet-50,1,walking,90.83,87.9,89.34,124
+9,ResNet-50,3,shuffling,63.01,73.02,67.65,63
+9,ResNet-50,6,standing,95.78,92.44,94.08,172
+10,Statistik + XGBoost,1,walking,91.87,91.13,91.5,124
+10,Statistik + XGBoost,3,shuffling,74.58,69.84,72.13,63
+10,Statistik + XGBoost,6,standing,94.92,97.67,96.28,172
+11,Statistik + LightGBM,1,walking,88.19,90.32,89.24,124
+11,Statistik + LightGBM,3,shuffling,70.91,61.9,66.1,63
+11,Statistik + LightGBM,6,standing,94.92,97.67,96.28,172
+12,Baseline XGBoost,1,walking,88.62,87.9,88.26,124
+12,Baseline XGBoost,3,shuffling,75.61,49.21,59.62,63
+12,Baseline XGBoost,6,standing,86.67,98.26,92.1,172
+13,Baseline LightGBM,1,walking,86.4,87.1,86.75,124
+13,Baseline LightGBM,3,shuffling,69.23,42.86,52.94,63
+13,Baseline LightGBM,6,standing,86.67,98.26,92.1,172

@@ -1,0 +1,51 @@
+
+===========================================================================
+PERSIAPAN
+===========================================================================
+Jumlah segmen di split_har70.csv: 2402
+kelas
+standing     1148
+walking       830
+shuffling     424
+Name: count, dtype: int64
+
+===========================================================================
+LANGKAH 4. Membuat citra scalogram untuk seluruh segmen
+===========================================================================
+  200 / 2402 citra selesai
+  400 / 2402 citra selesai
+  600 / 2402 citra selesai
+  800 / 2402 citra selesai
+  1000 / 2402 citra selesai
+  1200 / 2402 citra selesai
+  1400 / 2402 citra selesai
+  1600 / 2402 citra selesai
+  1800 / 2402 citra selesai
+  2000 / 2402 citra selesai
+  2200 / 2402 citra selesai
+  2400 / 2402 citra selesai
+  2402 / 2402 citra selesai
+Tersimpan: scalogram_index.csv
+
+===========================================================================
+LANGKAH 5. Pemeriksaan hasil
+===========================================================================
+Jumlah citra       : 2402
+Ukuran citra (L x T): {(350, 263)}
+subset     test  train  val  total
+kelas                             
+shuffling    63    297   64    424
+standing    172    804  172   1148
+walking     124    581  125    830
+total       359   1682  361   2402
+
+===========================================================================
+LANGKAH 6. Visualisasi — Fig. 2 (contoh scalogram tiap kelas)
+===========================================================================
+Susunan setiap citra (3 baris x 2 kolom):
+  back_x  | back_y
+  back_z  | thigh_x
+  thigh_y | thigh_z
+
+Tersimpan: gambar/fig2_contoh_scalogram.png
+Tersimpan: log/02_output.txt

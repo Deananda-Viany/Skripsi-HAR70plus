@@ -1,0 +1,730 @@
+LOG OUTPUT NOTEBOOK 06
+BOOSTING CLASSIFICATION BASELINE
+======================================================================
+
+======================================================================
+CELL 1
+======================================================================
+PERSIAPAN BOOSTING BASELINE
+======================================================================
+Folder proyek : /Users/deanandavianymanalu/Downloads/SKRIPSI/Skripsi-HAR70+
+Folder data   : /Users/deanandavianymanalu/Downloads/SKRIPSI/Skripsi-HAR70+/har70plus
+File splitting: /Users/deanandavianymanalu/Downloads/SKRIPSI/Skripsi-HAR70+/split_har70.csv
+Python        : 3.12.1
+NumPy         : 2.1.3
+Pandas        : 2.2.3
+Scikit-learn  : 1.6.1
+XGBoost       : 3.4.1
+LightGBM      : 4.7.0
+Random seed   : 42
+Jumlah thread : 8
+Jumlah fold   : 10
+
+
+======================================================================
+CELL 2
+======================================================================
+DATA HASIL SPLITTING
+======================================================================
+Dimensi data      : (2402, 11)
+Jumlah partisipan : 18
+Jumlah segmen     : 2402
+Duplikasi ID      : 0
+
+Distribusi kelas dan subset:
+
+subset     train  val  test  total
+kelas                             
+walking      581  125   124    830
+shuffling    297   64    63    424
+standing     804  172   172   1148
+total       1682  361   359   2402
+
+Contoh data hasil splitting:
+
+  segmen_id  partisipan  seg_id  label      kelas subset  baris_awal  \
+0     501_1         501       1      6   standing  train           0   
+1     501_2         501       2      3  shuffling  train        2912   
+2     501_3         501       3      6   standing  train        2990   
+3     501_4         501       4      3  shuffling    val        3378   
+4     501_5         501       5      6   standing  train        3504   
+
+   baris_akhir  n_sampel  durasi_detik  n_jeda_internal  
+0         2911      2912         58.24                0  
+1         2989        78          1.56                0  
+2         3377       388          7.76                0  
+3         3503       126          2.52                0  
+4         3837       334          6.68                0  
+
+Seluruh pemeriksaan data splitting berhasil.
+
+
+======================================================================
+CELL 3
+======================================================================
+DISTRIBUSI PANJANG SEGMEN TRAINING
+======================================================================
+
+           count     mean      std   min    25%    50%     75%     90%  \
+kelas                                                                    
+walking    581.0  1257.77  2246.75  54.0  190.0  404.0  1232.0  3514.0   
+shuffling  297.0   136.75   141.16  50.0   62.0   90.0   146.0   271.6   
+standing   804.0   357.71   620.70  50.0  100.0  196.0   392.0   751.8   
+
+               95%      max  
+kelas                        
+walking    5582.00  20154.0  
+shuffling   381.60   1314.0  
+standing   1067.25  12290.0  
+
+Distribusi keseluruhan data training:
+
+count     1682.0
+mean       629.6
+std       1464.2
+min         50.0
+25%        100.0
+50%        208.0
+75%        500.0
+90%       1294.6
+95%       2673.5
+max      20154.0
+Name: n_sampel, dtype: float64
+
+SIMULASI DIMENSI INPUT
+======================================================================
+Panjang maksimum training : 20,154 sampel
+Jumlah sumbu              : 6
+Jumlah kolom input        : 120,924
+
+Estimasi memori matriks float32:
+
+  subset  jumlah_segmen  jumlah_kolom  memori_MiB  memori_GiB
+0  train           1682        120924     775.887       0.758
+1    val            361        120924     166.525       0.163
+2   test            359        120924     165.603       0.162
+Total estimasi memori: 1.082 GiB
+
+PROPORSI PADDING DATA TRAINING
+======================================================================
+Posisi sampel tersedia : 33,899,028
+Sampel asli            : 1,058,980
+Posisi padding         : 32,840,048
+Persentase padding     : 96.88%
+
+Analisis awal selesai.
+Belum ada matriks padding yang dibentuk.
+Belum ada model yang dilatih.
+
+
+======================================================================
+CELL 4
+======================================================================
+PENYIAPAN INPUT BOOSTING BASELINE
+======================================================================
+Panjang target : 208 sampel
+Jumlah sumbu   : 6
+Jumlah kolom   : 1248
+Progres: 200/2,402 segmen
+Progres: 400/2,402 segmen
+Progres: 600/2,402 segmen
+Progres: 800/2,402 segmen
+Progres: 1,000/2,402 segmen
+Progres: 1,200/2,402 segmen
+Progres: 1,400/2,402 segmen
+Progres: 1,600/2,402 segmen
+Progres: 1,800/2,402 segmen
+Progres: 2,000/2,402 segmen
+Progres: 2,200/2,402 segmen
+Progres: 2,400/2,402 segmen
+Progres: 2,402/2,402 segmen
+
+HASIL PENYIAPAN INPUT
+======================================================================
+Dimensi matriks input : (2402, 1248)
+Dimensi dataframe     : (2402, 1251)
+Waktu proses          : 3.01 detik
+Memori matriks        : 11.44 MiB
+
+Contoh lima segmen pertama:
+
+  segmen_id      kelas subset  t001_back_x  t001_back_y  t001_back_z  \
+0     501_1   standing  train    -0.988771    -0.058303     0.144584   
+1     501_2  shuffling  train    -0.902832     0.051514     0.087646   
+2     501_3   standing  train    -0.828132     0.100971    -0.584482   
+3     501_4  shuffling    val    -0.717041     0.046875    -0.752197   
+4     501_5   standing  train    -1.006294    -0.038774    -0.153952   
+
+   t001_thigh_x  t001_thigh_y  t001_thigh_z  t002_back_x  t002_back_y  \
+0     -0.976715     -0.093173     -0.044110    -0.972475    -0.057766   
+1     -0.980713     -0.022217     -0.073975    -0.896384     0.060414   
+2     -0.965373     -0.061085     -0.313049    -0.815209     0.106790   
+3     -0.984375     -0.157227     -0.187500    -0.725297     0.046875   
+4     -0.970885     -0.088834      0.047218    -0.997645    -0.001440   
+
+   t002_back_z  t002_thigh_x  t002_thigh_y  t002_thigh_z  
+0     0.200036     -0.971021     -0.051908     -0.011460  
+1     0.083378     -0.975627     -0.005325     -0.070524  
+2    -0.608176     -0.951974     -0.076009     -0.311603  
+3    -0.751608     -0.984375     -0.157669     -0.187500  
+4    -0.152726     -0.957254     -0.077891      0.046121  
+
+Penyiapan input selesai.
+
+
+======================================================================
+CELL 5
+======================================================================
+VALIDASI INPUT BOOSTING BASELINE
+======================================================================
+
+          pemeriksaan  hasil
+0       Jumlah segmen   2402
+1  Jumlah kolom input   1248
+2                 NaN      0
+3                 Inf      0
+4        Duplikasi ID      0
+5       Fitur konstan      0
+6  Ketidaksesuaian ID      0
+
+Distribusi proses resampling:
+
+col_0   downsampling  upsampling  tanpa perubahan
+subset                                           
+train            840         838                4
+val              181         180                0
+test             179         180                0
+
+Dimensi input per subset:
+
+  subset  jumlah_segmen  jumlah_kolom
+0  train           1682          1248
+1    val            361          1248
+2   test            359          1248
+
+Distribusi kelas per subset:
+
+subset     train  val  test
+kelas                      
+walking      581  125   124
+shuffling    297   64    63
+standing     804  172   172
+
+Seluruh pemeriksaan wajib berhasil.
+Input siap digunakan untuk klasifikasi.
+Belum ada model yang dilatih.
+
+
+======================================================================
+CELL 6
+======================================================================
+PEMBAGIAN FOLD
+======================================================================
+
+fold         1    2    3    4    5    6    7    8    9   10  total
+kelas                                                             
+walking     58   59   58   58   58   58   58   58   58   58    581
+shuffling   30   29   29   29   30   30   30   30   30   30    297
+standing    81   81   81   81   80   80   80   80   80   80    804
+total      169  169  168  168  168  168  168  168  168  168   1682
+
+Fold identik dengan notebook 05.
+
+Fungsi model dan metrik siap digunakan.
+Dimensi X_train: (1682, 1248)
+Dimensi y_train: (1682,)
+
+
+======================================================================
+CELL 7
+======================================================================
+GRID SEARCH BOOSTING BASELINE
+======================================================================
+Tuning hanya menggunakan data training.
+Jumlah fold: 10
+Jumlah fitur: 1248
+
+Skema 12: Baseline XGBoost
+----------------------------------------------------------------------
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 196.41 detik
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 129.29 detik
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 99.32 detik
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 237.82 detik
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 125.07 detik
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 100.56 detik
+
+    peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd  \
+0           1          1024          3            0.1        79.02      3.93   
+1           2          1024          5            0.1        77.79      3.31   
+2           3          1024          3            0.3        77.74      2.59   
+3           4           100          3            0.5        77.47      3.95   
+4           5           100          3            0.3        77.37      4.25   
+5           6          1024          3            0.5        77.09      3.54   
+6           7           100          5            0.5        76.91      3.70   
+7           8           100          5            0.3        76.86      4.40   
+8           9          1024          5            0.3        76.73      3.81   
+9          10           100          5            0.1        76.64      3.70   
+10         11          1024          5            0.5        75.89      3.20   
+11         12           100          3            0.1        75.25      3.20   
+
+   terpilih  
+0        ya  
+1            
+2            
+3            
+4            
+5            
+6            
+7            
+8            
+9            
+10           
+11           
+Terpilih: n_estimators 1024, max_depth 3, learning_rate 0.1
+F1 CV: 79.02 ± 3.93%
+Waktu tuning: 888.53 detik
+
+Skema 13: Baseline LightGBM
+----------------------------------------------------------------------
+  max_depth 3, learning_rate 0.1: 10 fold selesai dalam 77.58 detik
+  max_depth 3, learning_rate 0.3: 10 fold selesai dalam 39.87 detik
+  max_depth 3, learning_rate 0.5: 10 fold selesai dalam 30.04 detik
+  max_depth 5, learning_rate 0.1: 10 fold selesai dalam 95.89 detik
+  max_depth 5, learning_rate 0.3: 10 fold selesai dalam 46.81 detik
+  max_depth 5, learning_rate 0.5: 10 fold selesai dalam 33.03 detik
+
+    peringkat  n_estimators  max_depth  learning_rate  f1_cv_rata2  f1_cv_sd  \
+0           1          1024          3            0.5        79.12      2.65   
+1           2          1024          3            0.3        78.66      4.20   
+2           3           100          3            0.5        78.65      3.55   
+3           4          1024          3            0.1        78.53      3.93   
+4           5          1024          5            0.3        78.36      4.35   
+5           6           100          3            0.3        78.36      5.20   
+6           7          1024          5            0.1        78.31      4.02   
+7           8           100          5            0.5        78.27      4.40   
+8           9           100          5            0.3        78.15      5.28   
+9          10          1024          5            0.5        77.79      4.14   
+10         11           100          5            0.1        77.68      4.60   
+11         12           100          3            0.1        75.70      3.60   
+
+   terpilih  
+0        ya  
+1            
+2            
+3            
+4            
+5            
+6            
+7            
+8            
+9            
+10           
+11           
+Terpilih: n_estimators 1024, max_depth 3, learning_rate 0.5
+F1 CV: 79.12 ± 2.65%
+Waktu tuning: 323.25 detik
+
+RINGKASAN PARAMETER TERPILIH
+======================================================================
+
+   skema               nama  n_estimators  max_depth  learning_rate  \
+0     12   Baseline XGBoost          1024          3            0.1   
+1     13  Baseline LightGBM          1024          3            0.5   
+
+   f1_cv_rata2  f1_cv_sd  waktu_grid_detik  num_leaves  
+0      79.0194    3.9254          888.5284         NaN  
+1      79.1190    2.6519          323.2522         8.0  
+
+Total waktu tuning: 20.20 menit
+
+Grid search selesai.
+Data validation dan testing belum dievaluasi.
+
+
+======================================================================
+CELL 8
+======================================================================
+PELATIHAN MODEL FINAL BOOSTING BASELINE
+======================================================================
+
+Skema 12: Baseline XGBoost
+----------------------------------------------------------------------
+Waktu pelatihan: 21.7792 detik
+Evaluasi seluruh subset selesai.
+
+Skema 13: Baseline LightGBM
+----------------------------------------------------------------------
+Waktu pelatihan: 3.6465 detik
+Evaluasi seluruh subset selesai.
+
+HASIL EVALUASI TRAINING, VALIDATION, DAN TESTING
+======================================================================
+
+   skema               nama subset  jumlah_segmen  accuracy  recall  \
+0     12   Baseline XGBoost  train           1682    100.00  100.00   
+1     12   Baseline XGBoost    val            361     86.70   79.61   
+2     12   Baseline XGBoost   test            359     86.07   78.46   
+3     13  Baseline LightGBM  train           1682    100.00  100.00   
+4     13  Baseline LightGBM    val            361     86.43   79.85   
+5     13  Baseline LightGBM   test            359     84.68   76.07   
+
+   precision      f1  
+0     100.00  100.00  
+1      83.50   81.51  
+2      83.63   80.96  
+3     100.00  100.00  
+4      82.63   81.22  
+5      80.77   78.35  
+
+AKURASI TRAINING, VALIDATION, DAN TESTING
+======================================================================
+
+   skema               nama  train    val   test
+0     12   Baseline XGBoost  100.0  86.70  86.07
+1     13  Baseline LightGBM  100.0  86.43  84.68
+
+METRIK DATA TESTING
+======================================================================
+
+   skema               nama  accuracy  precision  recall     f1
+0     12   Baseline XGBoost     86.07      83.63   78.46  80.96
+1     13  Baseline LightGBM     84.68      80.77   76.07  78.35
+
+WAKTU KOMPUTASI
+======================================================================
+
+   skema               nama  waktu_latih_detik  waktu_test_detik  \
+0     12   Baseline XGBoost            21.7792            0.0027   
+1     13  Baseline LightGBM             3.6465            0.0018   
+
+   waktu_test_per_segmen_ms  
+0                    0.0076  
+1                    0.0050  
+
+Seluruh hasil evaluasi berhasil disimpan.
+Pelatihan dan evaluasi model final selesai.
+
+
+======================================================================
+CELL 9
+======================================================================
+CONFUSION MATRIX BOOSTING BASELINE
+======================================================================
+
+Skema 12: Baseline XGBoost
+
+Prediksi   walking  shuffling  standing
+Aktual                                 
+walking        109          8         7
+shuffling       13         31        19
+standing         1          2       169
+<Figure size 600x500 with 1 Axes>
+
+Skema 13: Baseline LightGBM
+
+Prediksi   walking  shuffling  standing
+Aktual                                 
+walking        108         10         6
+shuffling       16         27        20
+standing         1          2       169
+<Figure size 600x500 with 1 Axes>
+
+METRIK PER KELAS DATA TESTING
+======================================================================
+
+   skema               nama      kelas  support  prediksi_benar  precision  \
+0     12   Baseline XGBoost    walking      124             109      88.62   
+1     12   Baseline XGBoost  shuffling       63              31      75.61   
+2     12   Baseline XGBoost   standing      172             169      86.67   
+3     13  Baseline LightGBM    walking      124             108      86.40   
+4     13  Baseline LightGBM  shuffling       63              27      69.23   
+5     13  Baseline LightGBM   standing      172             169      86.67   
+
+   recall     f1  
+0   87.90  88.26  
+1   49.21  59.62  
+2   98.26  92.10  
+3   87.10  86.75  
+4   42.86  52.94  
+5   98.26  92.10  
+
+Seluruh confusion matrix berhasil disimpan.
+Metrik per kelas berhasil disimpan.
+Evaluasi per kelas selesai.
+
+
+======================================================================
+CELL 10
+======================================================================
+REKAPITULASI HASIL 13 SKEMA
+======================================================================
+Hasil 11 skema sebelumnya berhasil dibaca.
+
+Kolom tabel sebelumnya:
+['skema', 'nama', 'sumber', 'accuracy', 'recall', 'precision', 'f1']
+
+    skema                  nama       sumber  accuracy  recall  precision  \
+0       1    ResNet18 + XGBoost  notebook 05     88.86   85.16      84.96   
+1       2   ResNet18 + LightGBM  notebook 05     86.63   82.05      81.98   
+2       3    Xception + XGBoost  notebook 05     86.63   80.52      81.65   
+3       4   Xception + LightGBM  notebook 05     87.47   82.11      82.94   
+4       5    ResNet50 + XGBoost  notebook 05     87.74   83.16      83.45   
+5       6   ResNet50 + LightGBM  notebook 05     88.30   84.29      84.18   
+6       7        ResNet18 (CNN)  notebook 03     89.14   86.73      85.65   
+7       8        Xception (CNN)  notebook 03     88.58   84.11      84.35   
+8       9        ResNet50 (CNN)  notebook 03     87.47   84.45      83.21   
+9      10   Statistik + XGBoost  notebook 05     90.53   86.21      87.12   
+10     11  Statistik + LightGBM  notebook 05     88.86   83.30      84.67   
+
+       f1  
+0   85.06  
+1   82.01  
+2   81.08  
+3   82.52  
+4   83.30  
+5   84.23  
+6   86.19  
+7   84.23  
+8   83.83  
+9   86.67  
+10  83.98  
+
+Hasil boosting baseline:
+
+   skema               nama  accuracy  precision  recall     f1
+0     12   Baseline XGBoost     86.07      83.63   78.46  80.96
+1     13  Baseline LightGBM     84.68      80.77   76.07  78.35
+
+HASIL EVALUASI TESTING 13 SKEMA
+======================================================================
+
+    skema                  nama  accuracy  precision  recall     f1
+0       1   ResNet-18 + XGBoost     88.86      84.96   85.16  85.06
+1       2  ResNet-18 + LightGBM     86.63      81.98   82.05  82.01
+2       3    Xception + XGBoost     86.63      81.65   80.52  81.08
+3       4   Xception + LightGBM     87.47      82.94   82.11  82.52
+4       5   ResNet-50 + XGBoost     87.74      83.45   83.16  83.30
+5       6  ResNet-50 + LightGBM     88.30      84.18   84.29  84.23
+6       7             ResNet-18     89.14      85.65   86.73  86.19
+7       8              Xception     88.58      84.35   84.11  84.23
+8       9             ResNet-50     87.47      83.21   84.45  83.83
+9      10   Statistik + XGBoost     90.53      87.12   86.21  86.67
+10     11  Statistik + LightGBM     88.86      84.67   83.30  83.98
+11     12      Baseline XGBoost     86.07      83.63   78.46  80.96
+12     13     Baseline LightGBM     84.68      80.77   76.07  78.35
+
+PERBANDINGAN DENGAN BOOSTING BASELINE
+======================================================================
+
+   skema                  nama  skema_baseline  accuracy_baseline  \
+0      1   ResNet-18 + XGBoost              12              86.07   
+1      3    Xception + XGBoost              12              86.07   
+2      5   ResNet-50 + XGBoost              12              86.07   
+3     10   Statistik + XGBoost              12              86.07   
+4      2  ResNet-18 + LightGBM              13              84.68   
+5      4   Xception + LightGBM              13              84.68   
+6      6  ResNet-50 + LightGBM              13              84.68   
+7     11  Statistik + LightGBM              13              84.68   
+
+   accuracy_skema  selisih_accuracy  f1_baseline  f1_skema  selisih_f1  
+0           88.86              2.79        80.96     85.06        4.10  
+1           86.63              0.56        80.96     81.08        0.12  
+2           87.74              1.67        80.96     83.30        2.34  
+3           90.53              4.46        80.96     86.67        5.71  
+4           86.63              1.95        78.35     82.01        3.66  
+5           87.47              2.79        78.35     82.52        4.17  
+6           88.30              3.62        78.35     84.23        5.88  
+7           88.86              4.18        78.35     83.98        5.63  
+
+Rekapitulasi 13 skema berhasil disimpan.
+File hasil 11 skema sebelumnya tidak diubah.
+
+
+======================================================================
+CELL 11
+======================================================================
+VISUALISASI HASIL EVALUASI
+======================================================================
+
+<Figure size 600x500 with 1 Axes>
+<Figure size 600x500 with 1 Axes>
+
+Orientasi confusion matrix telah diseragamkan.
+
+<Figure size 1800x700 with 1 Axes>
+
+Seluruh visualisasi berhasil disimpan.
+- cm_skema12.png
+- cm_skema13.png
+- metrik_test_13_skema.png
+
+
+======================================================================
+CELL 12
+======================================================================
+REKAPITULASI TABEL PENDUKUNG
+======================================================================
+
+AKURASI TRAINING, VALIDATION, DAN TESTING
+
+    skema                  nama   train    val   test
+0       1   ResNet-18 + XGBoost  100.00  90.58  88.86
+1       2  ResNet-18 + LightGBM  100.00  91.14  86.63
+2       3    Xception + XGBoost  100.00  89.20  86.63
+3       4   Xception + LightGBM  100.00  90.30  87.47
+4       5   ResNet-50 + XGBoost  100.00  87.26  87.74
+5       6  ResNet-50 + LightGBM  100.00  88.09  88.30
+6       7             ResNet-18   91.26  90.30  89.14
+7       8              Xception   94.35  89.47  88.58
+8       9             ResNet-50   95.36  88.92  87.47
+9      10   Statistik + XGBoost  100.00  93.07  90.53
+10     11  Statistik + LightGBM  100.00  93.07  88.86
+11     12      Baseline XGBoost  100.00  86.70  86.07
+12     13     Baseline LightGBM  100.00  86.43  84.68
+
+METRIK KELAS WALKING
+
+    skema                  nama  label    kelas  precision  recall     f1  \
+0       1   ResNet-18 + XGBoost      1  walking      92.44   88.71  90.53   
+1       2  ResNet-18 + LightGBM      1  walking      90.68   86.29  88.43   
+2       3    Xception + XGBoost      1  walking      90.08   87.90  88.98   
+3       4   Xception + LightGBM      1  walking      91.60   87.90  89.71   
+4       5   ResNet-50 + XGBoost      1  walking      91.45   86.29  88.80   
+5       6  ResNet-50 + LightGBM      1  walking      93.10   87.10  90.00   
+6       7             ResNet-18      1  walking      95.50   85.48  90.21   
+7       8              Xception      1  walking      91.06   90.32  90.69   
+8       9             ResNet-50      1  walking      90.83   87.90  89.34   
+9      10   Statistik + XGBoost      1  walking      91.87   91.13  91.50   
+10     11  Statistik + LightGBM      1  walking      88.19   90.32  89.24   
+11     12      Baseline XGBoost      1  walking      88.62   87.90  88.26   
+12     13     Baseline LightGBM      1  walking      86.40   87.10  86.75   
+
+    support  
+0       124  
+1       124  
+2       124  
+3       124  
+4       124  
+5       124  
+6       124  
+7       124  
+8       124  
+9       124  
+10      124  
+11      124  
+12      124  
+
+METRIK KELAS SHUFFLING
+
+    skema                  nama  label      kelas  precision  recall     f1  \
+0       1   ResNet-18 + XGBoost      3  shuffling      68.18   71.43  69.77   
+1       2  ResNet-18 + LightGBM      3  shuffling      62.12   65.08  63.57   
+2       3    Xception + XGBoost      3  shuffling      63.16   57.14  60.00   
+3       4   Xception + LightGBM      3  shuffling      65.00   61.90  63.41   
+4       5   ResNet-50 + XGBoost      3  shuffling      65.62   66.67  66.14   
+5       6  ResNet-50 + LightGBM      3  shuffling      65.67   69.84  67.69   
+6       7             ResNet-18      3  shuffling      66.67   79.37  72.46   
+7       8              Xception      3  shuffling      67.74   66.67  67.20   
+8       9             ResNet-50      3  shuffling      63.01   73.02  67.65   
+9      10   Statistik + XGBoost      3  shuffling      74.58   69.84  72.13   
+10     11  Statistik + LightGBM      3  shuffling      70.91   61.90  66.10   
+11     12      Baseline XGBoost      3  shuffling      75.61   49.21  59.62   
+12     13     Baseline LightGBM      3  shuffling      69.23   42.86  52.94   
+
+    support  
+0        63  
+1        63  
+2        63  
+3        63  
+4        63  
+5        63  
+6        63  
+7        63  
+8        63  
+9        63  
+10       63  
+11       63  
+12       63  
+
+METRIK KELAS STANDING
+
+    skema                  nama  label     kelas  precision  recall     f1  \
+0       1   ResNet-18 + XGBoost      6  standing      94.25   95.35  94.80   
+1       2  ResNet-18 + LightGBM      6  standing      93.14   94.77  93.95   
+2       3    Xception + XGBoost      6  standing      91.71   96.51  94.05   
+3       4   Xception + LightGBM      6  standing      92.22   96.51  94.32   
+4       5   ResNet-50 + XGBoost      6  standing      93.26   96.51  94.86   
+5       6  ResNet-50 + LightGBM      6  standing      93.75   95.93  94.83   
+6       7             ResNet-18      6  standing      94.80   95.35  95.07   
+7       8              Xception      6  standing      94.25   95.35  94.80   
+8       9             ResNet-50      6  standing      95.78   92.44  94.08   
+9      10   Statistik + XGBoost      6  standing      94.92   97.67  96.28   
+10     11  Statistik + LightGBM      6  standing      94.92   97.67  96.28   
+11     12      Baseline XGBoost      6  standing      86.67   98.26  92.10   
+12     13     Baseline LightGBM      6  standing      86.67   98.26  92.10   
+
+    support  
+0       172  
+1       172  
+2       172  
+3       172  
+4       172  
+5       172  
+6       172  
+7       172  
+8       172  
+9       172  
+10      172  
+11      172  
+12      172  
+
+AUDIT AKHIR NOTEBOOK
+======================================================================
+Jumlah skema evaluasi       : 13
+Jumlah baris akurasi        : 13
+Jumlah baris metrik kelas   : 39
+Jumlah prediksi baseline    : 4804
+Hasil 11 skema sebelumnya   : Tidak berubah
+Konsistensi akurasi testing : Valid
+Kelengkapan kelas           : Valid
+Kesesuaian label kelas      : Valid
+Konsistensi support         : Valid
+Duplikasi prediksi baseline : 0
+
+DAFTAR FILE OUTPUT
+======================================================================
+gambar/cm_skema12.png (67.46 KiB)
+gambar/cm_skema13.png (68.54 KiB)
+gambar/metrik_test_13_skema.png (138.95 KiB)
+hasil/akurasi_train_val_test_13_skema.csv (0.50 KiB)
+hasil/akurasi_train_val_test_baseline.csv (0.15 KiB)
+hasil/cm_skema12.csv (0.08 KiB)
+hasil/cm_skema13.csv (0.08 KiB)
+hasil/confusion_matrix_baseline.csv (0.76 KiB)
+hasil/cv_per_fold.csv (7.88 KiB)
+hasil/dimensi_input_baseline.csv (0.08 KiB)
+hasil/distribusi_resampling.csv (0.09 KiB)
+hasil/evaluasi_baseline.csv (0.56 KiB)
+hasil/fold_cv.csv (30.18 KiB)
+hasil/grid_cv_skema12.csv (0.67 KiB)
+hasil/grid_cv_skema13.csv (0.66 KiB)
+hasil/konfigurasi_input_baseline.csv (0.31 KiB)
+hasil/metrik_13_skema_shuffling.csv (0.71 KiB)
+hasil/metrik_13_skema_standing.csv (0.71 KiB)
+hasil/metrik_13_skema_walking.csv (0.69 KiB)
+hasil/metrik_per_kelas_test_13_skema.csv (2.02 KiB)
+hasil/metrik_per_kelas_test_baseline.csv (0.58 KiB)
+hasil/metrik_test_baseline.csv (0.22 KiB)
+hasil/parameter_terpilih.csv (0.27 KiB)
+hasil/perbandingan_boosting_baseline.csv (0.57 KiB)
+hasil/prediksi_baseline.csv (258.71 KiB)
+hasil/simulasi_memori_padding.csv (0.21 KiB)
+hasil/statistik_panjang_training.csv (0.38 KiB)
+hasil/tabel_13_skema.csv (0.59 KiB)
+hasil/validasi_input_baseline.csv (0.12 KiB)
+hasil/waktu_komputasi_baseline.csv (0.23 KiB)
+input_boosting_baseline.csv (33747.74 KiB)
+
+Seluruh pemeriksaan akhir berhasil.
+Eksperimen boosting baseline selesai.
+

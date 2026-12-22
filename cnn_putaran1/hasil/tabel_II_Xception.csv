@@ -1,0 +1,2 @@
+network,solver,learn_rate,seed_terpilih,iterasi_terpakai,training_time_model_terpilih,training_time_rata2_konfigurasi,durasi_detik_model_terpilih,Kaya_solver,Kaya_learn_rate,Kaya_training_time,v3_solver,v3_learn_rate,v3_training_time_rata2
+Xception,adam,0.0001,44,140,13 min 9 sec,13 min 9 sec,789.5,sgdm,0.01,9 min 48 sec,sgdm,0.01,11 min 29 sec

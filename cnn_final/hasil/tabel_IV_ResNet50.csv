@@ -1,0 +1,2 @@
+network,test_acc,test_recall,test_precision,test_f1,Kaya_acc,Kaya_recall,Kaya_precision,Kaya_f1,v3_acc,v3_recall,v3_precision,v3_f1,p1_acc,p1_recall,p1_precision,p1_f1
+ResNet50,87.47,84.45,83.21,83.83,89.1,83.77,85.6,84.67,88.02,83.28,84.04,83.66,88.58,84.82,84.71,84.76

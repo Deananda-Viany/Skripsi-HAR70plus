@@ -1,0 +1,5 @@
+skema,nama,fitur,train_acc,val_acc,test_acc,test_recall,test_precision,test_f1
+10,Statistik + XGBoost,190 fitur (hasil utama),100.0,93.07,90.53,86.21,87.12,86.67
+10,Statistik + XGBoost,184 fitur (tanpa coef_sum),100.0,91.69,90.81,87.08,87.68,87.38
+11,Statistik + LightGBM,190 fitur (hasil utama),100.0,93.07,88.86,83.3,84.67,83.98
+11,Statistik + LightGBM,184 fitur (tanpa coef_sum),100.0,92.8,88.86,83.56,84.81,84.18

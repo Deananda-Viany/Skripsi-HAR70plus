@@ -1,0 +1,656 @@
+
+===========================================================================
+PERSIAPAN
+===========================================================================
+Mode uji coba : False
+CNN dijalankan: ['Xception']
+Perangkat     : cuda | Tesla T4
+PyTorch       : 2.11.0+cu130 | timm: 1.0.30
+Folder data   : /kaggle/input/datasets/viavia123123/har70-scalogram
+File fold     : dibuat ulang (StratifiedKFold, seed 42), sama dengan cara notebook 05 dan 06
+fold       1   2   3   4   5   6   7   8   9   10
+kelas                                            
+walking    58  59  58  58  58  58  58  58  58  58
+shuffling  30  29  29  29  30  30  30  30  30  30
+standing   81  81  81  81  80  80  80  80  80  80
+
+===========================================================================
+Xception — 10 FOLD (adam, lr 0.0001, B0 C0 D0 A0, seed 44)
+===========================================================================
+
+[fold 1] latih 1513 segmen | ditahan 169 segmen
+Downloading: "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-cadene/xception-43020ad28.pth" to /root/.cache/torch/hub/checkpoints/xception-43020ad28.pth
+  epoch  1 | iterasi   20 | train loss 0.561 | val loss 0.531 | val acc 88.64% | val F1 84.31
+  epoch  1 | iterasi   40 | train loss 0.536 | val loss 0.329 | val acc 88.92% | val F1 84.43
+  epoch  1 | iterasi   60 | train loss 0.362 | val loss 0.285 | val acc 87.81% | val F1 82.76
+  epoch  1 | iterasi   80 | train loss 0.177 | val loss 0.259 | val acc 90.03% | val F1 85.73
+  -- epoch 1 selesai, waktu berjalan 1.4 menit
+  epoch  2 | iterasi  100 | train loss 0.183 | val loss 0.243 | val acc 90.30% | val F1 86.65
+  epoch  2 | iterasi  120 | train loss 0.139 | val loss 0.253 | val acc 89.47% | val F1 84.87
+  epoch  2 | iterasi  140 | train loss 0.199 | val loss 0.247 | val acc 89.47% | val F1 85.44
+  epoch  2 | iterasi  160 | train loss 0.020 | val loss 0.255 | val acc 89.75% | val F1 85.24
+  epoch  2 | iterasi  180 | train loss 0.215 | val loss 0.291 | val acc 88.92% | val F1 85.31
+  -- epoch 2 selesai, waktu berjalan 2.5 menit
+  epoch  3 | iterasi  200 | train loss 0.041 | val loss 0.268 | val acc 88.92% | val F1 85.52
+  epoch  3 | iterasi  220 | train loss 0.012 | val loss 0.326 | val acc 88.64% | val F1 83.31
+  epoch  3 | iterasi  240 | train loss 0.009 | val loss 0.321 | val acc 88.37% | val F1 83.70
+  epoch  3 | iterasi  260 | train loss 0.010 | val loss 0.362 | val acc 89.20% | val F1 84.52
+  epoch  3 | iterasi  280 | train loss 0.059 | val loss 0.346 | val acc 88.37% | val F1 84.68
+  -- epoch 3 selesai, waktu berjalan 3.7 menit
+  epoch  4 | iterasi  300 | train loss 0.110 | val loss 0.333 | val acc 88.92% | val F1 84.18
+  epoch  4 | iterasi  320 | train loss 0.010 | val loss 0.300 | val acc 89.75% | val F1 85.70
+  epoch  4 | iterasi  340 | train loss 0.005 | val loss 0.322 | val acc 88.92% | val F1 84.61
+  epoch  4 | iterasi  360 | train loss 0.020 | val loss 0.405 | val acc 89.47% | val F1 84.78
+  -- epoch 4 selesai, waktu berjalan 4.8 menit
+  epoch  5 | iterasi  380 | train loss 0.008 | val loss 0.359 | val acc 87.53% | val F1 83.58
+  epoch  5 | iterasi  400 | train loss 0.040 | val loss 0.443 | val acc 89.47% | val F1 84.87
+  epoch  5 | iterasi  420 | train loss 0.008 | val loss 0.387 | val acc 89.75% | val F1 85.76
+  epoch  5 | iterasi  440 | train loss 0.008 | val loss 0.414 | val acc 90.30% | val F1 87.17
+  epoch  5 | iterasi  460 | train loss 0.005 | val loss 0.362 | val acc 89.75% | val F1 86.28
+  -- epoch 5 selesai, waktu berjalan 5.9 menit
+  epoch  6 | iterasi  480 | train loss 0.121 | val loss 0.391 | val acc 86.70% | val F1 81.72
+  epoch  6 | iterasi  500 | train loss 0.017 | val loss 0.361 | val acc 89.47% | val F1 85.43
+  epoch  6 | iterasi  520 | train loss 0.031 | val loss 0.310 | val acc 89.75% | val F1 86.12
+  epoch  6 | iterasi  540 | train loss 0.003 | val loss 0.400 | val acc 89.47% | val F1 85.14
+  epoch  6 | iterasi  560 | train loss 0.003 | val loss 0.354 | val acc 88.64% | val F1 85.32
+  -- epoch 6 selesai, waktu berjalan 7.0 menit
+  epoch  7 | iterasi  580 | train loss 0.017 | val loss 0.397 | val acc 89.75% | val F1 86.04
+  epoch  7 | iterasi  600 | train loss 0.007 | val loss 0.437 | val acc 87.81% | val F1 82.25
+  epoch  7 | iterasi  620 | train loss 0.005 | val loss 0.515 | val acc 86.15% | val F1 82.96
+  epoch  7 | iterasi  640 | train loss 0.004 | val loss 0.499 | val acc 87.81% | val F1 82.22
+  -- epoch 7 selesai, waktu berjalan 8.1 menit
+  epoch  8 | iterasi  660 | train loss 0.024 | val loss 0.475 | val acc 87.53% | val F1 84.09
+  epoch  8 | iterasi  680 | train loss 0.005 | val loss 0.450 | val acc 88.92% | val F1 84.84
+  epoch  8 | iterasi  700 | train loss 0.026 | val loss 0.445 | val acc 89.20% | val F1 84.43
+  epoch  8 | iterasi  720 | train loss 0.071 | val loss 0.609 | val acc 83.66% | val F1 75.02
+  epoch  8 | iterasi  740 | train loss 0.033 | val loss 0.548 | val acc 86.43% | val F1 81.51
+  -- epoch 8 selesai, waktu berjalan 9.3 menit
+  epoch  9 | iterasi  760 | train loss 0.005 | val loss 0.580 | val acc 85.60% | val F1 82.98
+  epoch  9 | iterasi  780 | train loss 0.018 | val loss 0.599 | val acc 84.49% | val F1 77.22
+  epoch  9 | iterasi  800 | train loss 0.004 | val loss 0.527 | val acc 87.53% | val F1 84.95
+  epoch  9 | iterasi  820 | train loss 0.004 | val loss 0.507 | val acc 88.64% | val F1 85.91
+  epoch  9 | iterasi  840 | train loss 0.001 | val loss 0.431 | val acc 88.92% | val F1 86.18
+  -- epoch 9 selesai, waktu berjalan 10.4 menit
+  epoch 10 | iterasi  860 | train loss 0.010 | val loss 0.416 | val acc 88.64% | val F1 85.46
+  epoch 10 | iterasi  880 | train loss 0.019 | val loss 0.679 | val acc 84.49% | val F1 77.32
+  epoch 10 | iterasi  900 | train loss 0.007 | val loss 0.362 | val acc 88.92% | val F1 85.73
+  epoch 10 | iterasi  920 | train loss 0.005 | val loss 0.449 | val acc 86.15% | val F1 82.86
+  epoch 10 | iterasi  940 | train loss 0.230 | val loss 0.462 | val acc 88.37% | val F1 83.98
+  -- epoch 10 selesai, waktu berjalan 11.6 menit
+  A0 checkpoint: iterasi 100 (val loss terendah 0.2426) | A1 model akhir: iterasi 940 (val loss 0.4622)
+  checkpoint iterasi 100 | fold ditahan F1 79.84 | test acc 87.19, F1 82.33 | 11.6 menit
+
+[fold 2] latih 1513 segmen | ditahan 169 segmen
+  epoch  1 | iterasi   20 | train loss 0.619 | val loss 0.551 | val acc 82.83% | val F1 76.72
+  epoch  1 | iterasi   40 | train loss 0.939 | val loss 0.326 | val acc 88.64% | val F1 83.97
+  epoch  1 | iterasi   60 | train loss 0.279 | val loss 0.278 | val acc 89.20% | val F1 85.23
+  epoch  1 | iterasi   80 | train loss 0.672 | val loss 0.289 | val acc 88.09% | val F1 82.76
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.299 | val loss 0.282 | val acc 87.53% | val F1 84.19
+  epoch  2 | iterasi  120 | train loss 0.233 | val loss 0.295 | val acc 86.15% | val F1 80.33
+  epoch  2 | iterasi  140 | train loss 0.123 | val loss 0.236 | val acc 89.47% | val F1 86.27
+  epoch  2 | iterasi  160 | train loss 0.084 | val loss 0.231 | val acc 90.30% | val F1 87.49
+  epoch  2 | iterasi  180 | train loss 0.354 | val loss 0.273 | val acc 88.92% | val F1 84.56
+  -- epoch 2 selesai, waktu berjalan 2.3 menit
+  epoch  3 | iterasi  200 | train loss 0.069 | val loss 0.267 | val acc 89.20% | val F1 84.91
+  epoch  3 | iterasi  220 | train loss 0.024 | val loss 0.365 | val acc 84.21% | val F1 76.15
+  epoch  3 | iterasi  240 | train loss 0.025 | val loss 0.284 | val acc 87.81% | val F1 83.68
+  epoch  3 | iterasi  260 | train loss 0.016 | val loss 0.280 | val acc 89.20% | val F1 84.98
+  epoch  3 | iterasi  280 | train loss 0.010 | val loss 0.297 | val acc 89.47% | val F1 85.48
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.019 | val loss 0.306 | val acc 87.81% | val F1 85.03
+  epoch  4 | iterasi  320 | train loss 0.016 | val loss 0.404 | val acc 85.87% | val F1 78.90
+  epoch  4 | iterasi  340 | train loss 0.005 | val loss 0.383 | val acc 87.81% | val F1 83.42
+  epoch  4 | iterasi  360 | train loss 0.005 | val loss 0.328 | val acc 88.92% | val F1 84.20
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.003 | val loss 0.320 | val acc 88.64% | val F1 84.05
+  epoch  5 | iterasi  400 | train loss 0.004 | val loss 0.359 | val acc 87.26% | val F1 83.26
+  epoch  5 | iterasi  420 | train loss 0.026 | val loss 0.360 | val acc 87.81% | val F1 82.43
+  epoch  5 | iterasi  440 | train loss 0.011 | val loss 0.396 | val acc 88.09% | val F1 83.48
+  epoch  5 | iterasi  460 | train loss 0.002 | val loss 0.409 | val acc 87.26% | val F1 82.94
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.003 | val loss 0.357 | val acc 87.53% | val F1 83.11
+  epoch  6 | iterasi  500 | train loss 0.004 | val loss 0.351 | val acc 88.64% | val F1 83.88
+  epoch  6 | iterasi  520 | train loss 0.001 | val loss 0.373 | val acc 89.47% | val F1 84.76
+  epoch  6 | iterasi  540 | train loss 0.001 | val loss 0.421 | val acc 89.20% | val F1 84.37
+  epoch  6 | iterasi  560 | train loss 0.003 | val loss 0.387 | val acc 89.47% | val F1 85.09
+  -- epoch 6 selesai, waktu berjalan 6.8 menit
+  epoch  7 | iterasi  580 | train loss 0.010 | val loss 0.372 | val acc 88.64% | val F1 84.30
+  epoch  7 | iterasi  600 | train loss 0.002 | val loss 0.366 | val acc 89.47% | val F1 85.14
+  epoch  7 | iterasi  620 | train loss 0.001 | val loss 0.372 | val acc 89.20% | val F1 84.74
+  epoch  7 | iterasi  640 | train loss 0.001 | val loss 0.386 | val acc 88.64% | val F1 83.81
+  -- epoch 7 selesai, waktu berjalan 7.9 menit
+  epoch  8 | iterasi  660 | train loss 0.001 | val loss 0.407 | val acc 88.92% | val F1 84.87
+  epoch  8 | iterasi  680 | train loss 0.002 | val loss 0.407 | val acc 88.37% | val F1 84.15
+  epoch  8 | iterasi  700 | train loss 0.001 | val loss 0.378 | val acc 90.03% | val F1 86.03
+  epoch  8 | iterasi  720 | train loss 0.003 | val loss 0.393 | val acc 89.47% | val F1 85.06
+  epoch  8 | iterasi  740 | train loss 0.001 | val loss 0.402 | val acc 89.20% | val F1 84.99
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.004 | val loss 0.394 | val acc 89.20% | val F1 85.15
+  epoch  9 | iterasi  780 | train loss 0.004 | val loss 0.388 | val acc 89.47% | val F1 85.28
+  epoch  9 | iterasi  800 | train loss 0.001 | val loss 0.385 | val acc 89.20% | val F1 84.59
+  epoch  9 | iterasi  820 | train loss 0.001 | val loss 0.404 | val acc 89.47% | val F1 85.14
+  epoch  9 | iterasi  840 | train loss 0.001 | val loss 0.404 | val acc 89.20% | val F1 84.44
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.001 | val loss 0.451 | val acc 87.53% | val F1 83.07
+  epoch 10 | iterasi  880 | train loss 0.002 | val loss 0.414 | val acc 88.92% | val F1 84.71
+  epoch 10 | iterasi  900 | train loss 0.000 | val loss 0.399 | val acc 88.92% | val F1 84.44
+  epoch 10 | iterasi  920 | train loss 0.001 | val loss 0.413 | val acc 89.20% | val F1 84.53
+  epoch 10 | iterasi  940 | train loss 0.001 | val loss 0.427 | val acc 89.20% | val F1 85.15
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 160 (val loss terendah 0.2314) | A1 model akhir: iterasi 940 (val loss 0.4269)
+  checkpoint iterasi 160 | fold ditahan F1 82.34 | test acc 87.19, F1 83.16 | 11.3 menit
+
+[fold 3] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.565 | val loss 0.527 | val acc 86.15% | val F1 80.78
+  epoch  1 | iterasi   40 | train loss 0.669 | val loss 0.314 | val acc 88.92% | val F1 83.88
+  epoch  1 | iterasi   60 | train loss 0.471 | val loss 0.283 | val acc 89.75% | val F1 85.55
+  epoch  1 | iterasi   80 | train loss 0.318 | val loss 0.257 | val acc 90.30% | val F1 86.15
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.305 | val loss 0.256 | val acc 90.58% | val F1 87.30
+  epoch  2 | iterasi  120 | train loss 0.278 | val loss 0.246 | val acc 90.86% | val F1 87.98
+  epoch  2 | iterasi  140 | train loss 0.119 | val loss 0.242 | val acc 91.14% | val F1 88.18
+  epoch  2 | iterasi  160 | train loss 0.154 | val loss 0.227 | val acc 91.14% | val F1 88.20
+  epoch  2 | iterasi  180 | train loss 0.191 | val loss 0.268 | val acc 88.09% | val F1 82.69
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.029 | val loss 0.243 | val acc 88.92% | val F1 84.59
+  epoch  3 | iterasi  220 | train loss 0.067 | val loss 0.293 | val acc 88.64% | val F1 83.74
+  epoch  3 | iterasi  240 | train loss 0.075 | val loss 0.260 | val acc 89.47% | val F1 86.06
+  epoch  3 | iterasi  260 | train loss 0.019 | val loss 0.317 | val acc 90.58% | val F1 87.98
+  epoch  3 | iterasi  280 | train loss 0.005 | val loss 0.329 | val acc 88.64% | val F1 83.46
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.038 | val loss 0.298 | val acc 90.03% | val F1 87.48
+  epoch  4 | iterasi  320 | train loss 0.097 | val loss 0.322 | val acc 88.92% | val F1 84.07
+  epoch  4 | iterasi  340 | train loss 0.005 | val loss 0.311 | val acc 88.09% | val F1 83.02
+  epoch  4 | iterasi  360 | train loss 0.006 | val loss 0.339 | val acc 88.92% | val F1 84.80
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.006 | val loss 0.345 | val acc 89.47% | val F1 84.81
+  epoch  5 | iterasi  400 | train loss 0.005 | val loss 0.314 | val acc 89.75% | val F1 86.01
+  epoch  5 | iterasi  420 | train loss 0.003 | val loss 0.342 | val acc 90.03% | val F1 85.75
+  epoch  5 | iterasi  440 | train loss 0.010 | val loss 0.354 | val acc 89.75% | val F1 87.72
+  epoch  5 | iterasi  460 | train loss 0.004 | val loss 0.310 | val acc 90.03% | val F1 86.24
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.005 | val loss 0.356 | val acc 88.09% | val F1 84.83
+  epoch  6 | iterasi  500 | train loss 0.002 | val loss 0.363 | val acc 88.64% | val F1 84.06
+  epoch  6 | iterasi  520 | train loss 0.190 | val loss 0.332 | val acc 88.64% | val F1 84.55
+  epoch  6 | iterasi  540 | train loss 0.045 | val loss 0.370 | val acc 88.92% | val F1 84.17
+  epoch  6 | iterasi  560 | train loss 0.005 | val loss 0.333 | val acc 90.58% | val F1 87.17
+  -- epoch 6 selesai, waktu berjalan 6.8 menit
+  epoch  7 | iterasi  580 | train loss 0.175 | val loss 0.334 | val acc 88.92% | val F1 85.98
+  epoch  7 | iterasi  600 | train loss 0.139 | val loss 0.480 | val acc 86.15% | val F1 79.54
+  epoch  7 | iterasi  620 | train loss 0.004 | val loss 0.304 | val acc 89.75% | val F1 86.49
+  epoch  7 | iterasi  640 | train loss 0.038 | val loss 0.466 | val acc 88.92% | val F1 85.18
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.003 | val loss 0.390 | val acc 86.70% | val F1 81.89
+  epoch  8 | iterasi  680 | train loss 0.006 | val loss 0.420 | val acc 88.37% | val F1 85.61
+  epoch  8 | iterasi  700 | train loss 0.062 | val loss 0.440 | val acc 86.43% | val F1 80.42
+  epoch  8 | iterasi  720 | train loss 0.003 | val loss 0.398 | val acc 89.47% | val F1 85.24
+  epoch  8 | iterasi  740 | train loss 0.003 | val loss 0.427 | val acc 87.81% | val F1 82.79
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.002 | val loss 0.490 | val acc 89.20% | val F1 85.50
+  epoch  9 | iterasi  780 | train loss 0.003 | val loss 0.466 | val acc 89.47% | val F1 85.26
+  epoch  9 | iterasi  800 | train loss 0.015 | val loss 0.474 | val acc 88.92% | val F1 84.12
+  epoch  9 | iterasi  820 | train loss 0.003 | val loss 0.538 | val acc 87.53% | val F1 83.24
+  epoch  9 | iterasi  840 | train loss 0.003 | val loss 0.474 | val acc 86.98% | val F1 83.33
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.002 | val loss 0.541 | val acc 88.64% | val F1 85.92
+  epoch 10 | iterasi  880 | train loss 0.060 | val loss 0.534 | val acc 85.87% | val F1 79.72
+  epoch 10 | iterasi  900 | train loss 0.087 | val loss 0.493 | val acc 86.98% | val F1 81.46
+  epoch 10 | iterasi  920 | train loss 0.019 | val loss 0.552 | val acc 86.15% | val F1 80.45
+  epoch 10 | iterasi  940 | train loss 0.002 | val loss 0.598 | val acc 87.53% | val F1 84.66
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 160 (val loss terendah 0.2273) | A1 model akhir: iterasi 940 (val loss 0.5976)
+  checkpoint iterasi 160 | fold ditahan F1 78.25 | test acc 86.07, F1 81.15 | 11.3 menit
+
+[fold 4] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.554 | val loss 0.531 | val acc 85.32% | val F1 80.53
+  epoch  1 | iterasi   40 | train loss 0.532 | val loss 0.332 | val acc 88.64% | val F1 83.63
+  epoch  1 | iterasi   60 | train loss 0.577 | val loss 0.281 | val acc 88.09% | val F1 82.83
+  epoch  1 | iterasi   80 | train loss 0.437 | val loss 0.274 | val acc 88.09% | val F1 83.31
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.223 | val loss 0.274 | val acc 89.20% | val F1 85.90
+  epoch  2 | iterasi  120 | train loss 0.324 | val loss 0.279 | val acc 89.47% | val F1 86.50
+  epoch  2 | iterasi  140 | train loss 0.194 | val loss 0.250 | val acc 88.92% | val F1 84.01
+  epoch  2 | iterasi  160 | train loss 0.376 | val loss 0.270 | val acc 87.53% | val F1 81.72
+  epoch  2 | iterasi  180 | train loss 0.106 | val loss 0.263 | val acc 89.20% | val F1 85.81
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.032 | val loss 0.315 | val acc 87.26% | val F1 84.88
+  epoch  3 | iterasi  220 | train loss 0.083 | val loss 0.353 | val acc 87.53% | val F1 82.52
+  epoch  3 | iterasi  240 | train loss 0.012 | val loss 0.351 | val acc 85.87% | val F1 79.13
+  epoch  3 | iterasi  260 | train loss 0.039 | val loss 0.431 | val acc 84.21% | val F1 76.12
+  epoch  3 | iterasi  280 | train loss 0.040 | val loss 0.387 | val acc 87.26% | val F1 82.01
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.008 | val loss 0.330 | val acc 88.64% | val F1 84.11
+  epoch  4 | iterasi  320 | train loss 0.004 | val loss 0.418 | val acc 88.37% | val F1 83.91
+  epoch  4 | iterasi  340 | train loss 0.036 | val loss 0.380 | val acc 88.64% | val F1 84.29
+  epoch  4 | iterasi  360 | train loss 0.005 | val loss 0.388 | val acc 86.43% | val F1 80.79
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.037 | val loss 0.493 | val acc 85.04% | val F1 80.28
+  epoch  5 | iterasi  400 | train loss 0.024 | val loss 0.430 | val acc 88.64% | val F1 85.75
+  epoch  5 | iterasi  420 | train loss 0.003 | val loss 0.433 | val acc 87.53% | val F1 82.71
+  epoch  5 | iterasi  440 | train loss 0.004 | val loss 0.490 | val acc 84.76% | val F1 78.13
+  epoch  5 | iterasi  460 | train loss 0.005 | val loss 0.399 | val acc 86.98% | val F1 82.98
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.023 | val loss 0.698 | val acc 80.89% | val F1 77.28
+  epoch  6 | iterasi  500 | train loss 0.003 | val loss 0.499 | val acc 86.43% | val F1 81.39
+  epoch  6 | iterasi  520 | train loss 0.011 | val loss 0.584 | val acc 85.04% | val F1 77.07
+  epoch  6 | iterasi  540 | train loss 0.004 | val loss 0.436 | val acc 88.37% | val F1 85.19
+  epoch  6 | iterasi  560 | train loss 0.021 | val loss 0.435 | val acc 87.81% | val F1 84.12
+  -- epoch 6 selesai, waktu berjalan 6.8 menit
+  epoch  7 | iterasi  580 | train loss 0.012 | val loss 0.448 | val acc 86.43% | val F1 80.61
+  epoch  7 | iterasi  600 | train loss 0.008 | val loss 0.425 | val acc 88.09% | val F1 82.71
+  epoch  7 | iterasi  620 | train loss 0.062 | val loss 0.461 | val acc 86.98% | val F1 81.23
+  epoch  7 | iterasi  640 | train loss 0.012 | val loss 0.414 | val acc 86.98% | val F1 81.51
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.011 | val loss 0.420 | val acc 88.92% | val F1 85.56
+  epoch  8 | iterasi  680 | train loss 0.031 | val loss 0.428 | val acc 89.75% | val F1 87.10
+  epoch  8 | iterasi  700 | train loss 0.049 | val loss 0.541 | val acc 86.98% | val F1 80.64
+  epoch  8 | iterasi  720 | train loss 0.092 | val loss 0.353 | val acc 87.26% | val F1 82.00
+  epoch  8 | iterasi  740 | train loss 0.023 | val loss 0.417 | val acc 88.64% | val F1 84.05
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.002 | val loss 0.455 | val acc 87.53% | val F1 83.98
+  epoch  9 | iterasi  780 | train loss 0.038 | val loss 0.497 | val acc 88.92% | val F1 86.46
+  epoch  9 | iterasi  800 | train loss 0.002 | val loss 0.454 | val acc 88.92% | val F1 84.16
+  epoch  9 | iterasi  820 | train loss 0.005 | val loss 0.409 | val acc 88.64% | val F1 84.10
+  epoch  9 | iterasi  840 | train loss 0.015 | val loss 0.458 | val acc 89.47% | val F1 86.16
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.001 | val loss 0.467 | val acc 87.26% | val F1 82.56
+  epoch 10 | iterasi  880 | train loss 0.003 | val loss 0.533 | val acc 86.15% | val F1 82.67
+  epoch 10 | iterasi  900 | train loss 0.004 | val loss 0.551 | val acc 86.15% | val F1 79.45
+  epoch 10 | iterasi  920 | train loss 0.001 | val loss 0.527 | val acc 86.43% | val F1 80.97
+  epoch 10 | iterasi  940 | train loss 0.003 | val loss 0.413 | val acc 88.37% | val F1 83.23
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 140 (val loss terendah 0.2503) | A1 model akhir: iterasi 940 (val loss 0.4133)
+  checkpoint iterasi 140 | fold ditahan F1 81.45 | test acc 87.74, F1 82.99 | 11.3 menit
+
+[fold 5] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.561 | val loss 0.579 | val acc 83.10% | val F1 78.41
+  epoch  1 | iterasi   40 | train loss 0.295 | val loss 0.343 | val acc 86.15% | val F1 80.27
+  epoch  1 | iterasi   60 | train loss 0.496 | val loss 0.304 | val acc 90.03% | val F1 86.57
+  epoch  1 | iterasi   80 | train loss 0.466 | val loss 0.304 | val acc 88.37% | val F1 83.67
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.212 | val loss 0.259 | val acc 90.03% | val F1 87.34
+  epoch  2 | iterasi  120 | train loss 0.702 | val loss 0.272 | val acc 88.09% | val F1 83.10
+  epoch  2 | iterasi  140 | train loss 0.146 | val loss 0.260 | val acc 89.20% | val F1 86.54
+  epoch  2 | iterasi  160 | train loss 0.065 | val loss 0.249 | val acc 89.47% | val F1 86.22
+  epoch  2 | iterasi  180 | train loss 0.100 | val loss 0.401 | val acc 85.04% | val F1 77.68
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.087 | val loss 0.270 | val acc 88.09% | val F1 84.17
+  epoch  3 | iterasi  220 | train loss 0.024 | val loss 0.278 | val acc 89.20% | val F1 84.51
+  epoch  3 | iterasi  240 | train loss 0.089 | val loss 0.311 | val acc 87.81% | val F1 82.19
+  epoch  3 | iterasi  260 | train loss 0.029 | val loss 0.302 | val acc 90.03% | val F1 86.92
+  epoch  3 | iterasi  280 | train loss 0.013 | val loss 0.340 | val acc 88.64% | val F1 84.00
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.020 | val loss 0.381 | val acc 88.92% | val F1 86.88
+  epoch  4 | iterasi  320 | train loss 0.014 | val loss 0.338 | val acc 89.75% | val F1 85.83
+  epoch  4 | iterasi  340 | train loss 0.005 | val loss 0.353 | val acc 87.53% | val F1 82.46
+  epoch  4 | iterasi  360 | train loss 0.007 | val loss 0.383 | val acc 90.58% | val F1 87.36
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.030 | val loss 0.352 | val acc 90.03% | val F1 86.51
+  epoch  5 | iterasi  400 | train loss 0.135 | val loss 0.338 | val acc 89.75% | val F1 87.20
+  epoch  5 | iterasi  420 | train loss 0.008 | val loss 0.323 | val acc 90.03% | val F1 86.01
+  epoch  5 | iterasi  440 | train loss 0.027 | val loss 0.377 | val acc 88.37% | val F1 82.99
+  epoch  5 | iterasi  460 | train loss 0.009 | val loss 0.362 | val acc 89.75% | val F1 87.05
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.007 | val loss 0.326 | val acc 89.75% | val F1 85.69
+  epoch  6 | iterasi  500 | train loss 0.007 | val loss 0.338 | val acc 88.92% | val F1 85.25
+  epoch  6 | iterasi  520 | train loss 0.208 | val loss 0.461 | val acc 83.38% | val F1 75.36
+  epoch  6 | iterasi  540 | train loss 0.010 | val loss 0.376 | val acc 88.09% | val F1 84.61
+  epoch  6 | iterasi  560 | train loss 0.011 | val loss 0.399 | val acc 88.37% | val F1 85.10
+  -- epoch 6 selesai, waktu berjalan 6.8 menit
+  epoch  7 | iterasi  580 | train loss 0.008 | val loss 0.463 | val acc 85.04% | val F1 78.37
+  epoch  7 | iterasi  600 | train loss 0.016 | val loss 0.399 | val acc 86.98% | val F1 82.52
+  epoch  7 | iterasi  620 | train loss 0.008 | val loss 0.443 | val acc 86.43% | val F1 80.06
+  epoch  7 | iterasi  640 | train loss 0.004 | val loss 0.399 | val acc 87.26% | val F1 82.65
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.011 | val loss 0.360 | val acc 89.75% | val F1 85.95
+  epoch  8 | iterasi  680 | train loss 0.009 | val loss 0.381 | val acc 88.37% | val F1 84.01
+  epoch  8 | iterasi  700 | train loss 0.003 | val loss 0.426 | val acc 89.20% | val F1 85.06
+  epoch  8 | iterasi  720 | train loss 0.001 | val loss 0.511 | val acc 86.43% | val F1 80.63
+  epoch  8 | iterasi  740 | train loss 0.003 | val loss 0.499 | val acc 86.98% | val F1 81.20
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.005 | val loss 0.432 | val acc 89.75% | val F1 85.61
+  epoch  9 | iterasi  780 | train loss 0.001 | val loss 0.435 | val acc 88.92% | val F1 84.20
+  epoch  9 | iterasi  800 | train loss 0.003 | val loss 0.464 | val acc 88.09% | val F1 82.70
+  epoch  9 | iterasi  820 | train loss 0.002 | val loss 0.501 | val acc 87.53% | val F1 81.97
+  epoch  9 | iterasi  840 | train loss 0.002 | val loss 0.482 | val acc 88.37% | val F1 83.53
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.000 | val loss 0.437 | val acc 90.30% | val F1 86.66
+  epoch 10 | iterasi  880 | train loss 0.001 | val loss 0.441 | val acc 88.37% | val F1 83.56
+  epoch 10 | iterasi  900 | train loss 0.001 | val loss 0.449 | val acc 89.20% | val F1 84.58
+  epoch 10 | iterasi  920 | train loss 0.002 | val loss 0.446 | val acc 89.20% | val F1 84.75
+  epoch 10 | iterasi  940 | train loss 0.000 | val loss 0.472 | val acc 88.64% | val F1 84.09
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 160 (val loss terendah 0.2493) | A1 model akhir: iterasi 940 (val loss 0.4723)
+  checkpoint iterasi 160 | fold ditahan F1 82.02 | test acc 87.74, F1 83.58 | 11.3 menit
+
+[fold 6] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.544 | val loss 0.568 | val acc 80.33% | val F1 72.35
+  epoch  1 | iterasi   40 | train loss 0.203 | val loss 0.312 | val acc 88.64% | val F1 83.47
+  epoch  1 | iterasi   60 | train loss 0.768 | val loss 0.308 | val acc 89.20% | val F1 84.97
+  epoch  1 | iterasi   80 | train loss 0.192 | val loss 0.275 | val acc 89.75% | val F1 87.66
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.206 | val loss 0.252 | val acc 90.03% | val F1 87.20
+  epoch  2 | iterasi  120 | train loss 0.180 | val loss 0.270 | val acc 88.64% | val F1 83.47
+  epoch  2 | iterasi  140 | train loss 0.170 | val loss 0.246 | val acc 89.75% | val F1 85.40
+  epoch  2 | iterasi  160 | train loss 0.168 | val loss 0.320 | val acc 87.81% | val F1 82.91
+  epoch  2 | iterasi  180 | train loss 0.093 | val loss 0.274 | val acc 87.53% | val F1 85.49
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.115 | val loss 0.293 | val acc 88.09% | val F1 82.60
+  epoch  3 | iterasi  220 | train loss 0.055 | val loss 0.299 | val acc 88.37% | val F1 83.89
+  epoch  3 | iterasi  240 | train loss 0.029 | val loss 0.290 | val acc 88.37% | val F1 83.63
+  epoch  3 | iterasi  260 | train loss 0.010 | val loss 0.310 | val acc 89.47% | val F1 85.62
+  epoch  3 | iterasi  280 | train loss 0.016 | val loss 0.292 | val acc 89.75% | val F1 86.51
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.028 | val loss 0.341 | val acc 88.92% | val F1 84.51
+  epoch  4 | iterasi  320 | train loss 0.003 | val loss 0.432 | val acc 86.70% | val F1 82.24
+  epoch  4 | iterasi  340 | train loss 0.011 | val loss 0.405 | val acc 88.92% | val F1 84.34
+  epoch  4 | iterasi  360 | train loss 0.004 | val loss 0.347 | val acc 89.47% | val F1 85.41
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.003 | val loss 0.409 | val acc 86.70% | val F1 84.28
+  epoch  5 | iterasi  400 | train loss 0.002 | val loss 0.516 | val acc 86.98% | val F1 81.28
+  epoch  5 | iterasi  420 | train loss 0.130 | val loss 0.454 | val acc 88.09% | val F1 82.83
+  epoch  5 | iterasi  440 | train loss 0.048 | val loss 0.365 | val acc 89.75% | val F1 85.86
+  epoch  5 | iterasi  460 | train loss 0.020 | val loss 0.369 | val acc 90.30% | val F1 86.19
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.003 | val loss 0.410 | val acc 89.20% | val F1 86.45
+  epoch  6 | iterasi  500 | train loss 0.003 | val loss 0.520 | val acc 86.15% | val F1 79.35
+  epoch  6 | iterasi  520 | train loss 0.005 | val loss 0.352 | val acc 91.41% | val F1 88.73
+  epoch  6 | iterasi  540 | train loss 0.001 | val loss 0.428 | val acc 89.47% | val F1 84.87
+  epoch  6 | iterasi  560 | train loss 0.004 | val loss 0.400 | val acc 90.03% | val F1 86.70
+  -- epoch 6 selesai, waktu berjalan 6.7 menit
+  epoch  7 | iterasi  580 | train loss 0.128 | val loss 0.392 | val acc 90.58% | val F1 86.82
+  epoch  7 | iterasi  600 | train loss 0.042 | val loss 0.533 | val acc 87.53% | val F1 85.40
+  epoch  7 | iterasi  620 | train loss 0.026 | val loss 0.488 | val acc 88.64% | val F1 84.11
+  epoch  7 | iterasi  640 | train loss 0.008 | val loss 0.406 | val acc 90.86% | val F1 87.37
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.006 | val loss 0.445 | val acc 89.75% | val F1 85.42
+  epoch  8 | iterasi  680 | train loss 0.025 | val loss 0.440 | val acc 88.92% | val F1 83.84
+  epoch  8 | iterasi  700 | train loss 0.056 | val loss 0.452 | val acc 88.09% | val F1 83.40
+  epoch  8 | iterasi  720 | train loss 0.006 | val loss 0.440 | val acc 86.43% | val F1 82.08
+  epoch  8 | iterasi  740 | train loss 0.003 | val loss 0.447 | val acc 89.20% | val F1 85.80
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.012 | val loss 0.518 | val acc 87.81% | val F1 84.07
+  epoch  9 | iterasi  780 | train loss 0.090 | val loss 0.470 | val acc 86.98% | val F1 81.85
+  epoch  9 | iterasi  800 | train loss 0.002 | val loss 0.535 | val acc 86.98% | val F1 82.14
+  epoch  9 | iterasi  820 | train loss 0.013 | val loss 0.474 | val acc 90.03% | val F1 86.79
+  epoch  9 | iterasi  840 | train loss 0.033 | val loss 0.465 | val acc 89.75% | val F1 85.53
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.002 | val loss 0.426 | val acc 89.47% | val F1 85.94
+  epoch 10 | iterasi  880 | train loss 0.012 | val loss 0.477 | val acc 87.81% | val F1 82.58
+  epoch 10 | iterasi  900 | train loss 0.002 | val loss 0.503 | val acc 88.37% | val F1 83.37
+  epoch 10 | iterasi  920 | train loss 0.003 | val loss 0.550 | val acc 87.81% | val F1 84.28
+  epoch 10 | iterasi  940 | train loss 0.001 | val loss 0.486 | val acc 88.92% | val F1 84.44
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 140 (val loss terendah 0.2461) | A1 model akhir: iterasi 940 (val loss 0.4857)
+  checkpoint iterasi 140 | fold ditahan F1 81.47 | test acc 88.02, F1 83.26 | 11.3 menit
+
+[fold 7] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.615 | val loss 0.547 | val acc 81.72% | val F1 75.94
+  epoch  1 | iterasi   40 | train loss 0.326 | val loss 0.343 | val acc 88.09% | val F1 82.92
+  epoch  1 | iterasi   60 | train loss 0.366 | val loss 0.285 | val acc 88.64% | val F1 83.71
+  epoch  1 | iterasi   80 | train loss 0.170 | val loss 0.273 | val acc 88.37% | val F1 85.45
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.984 | val loss 0.278 | val acc 89.47% | val F1 85.76
+  epoch  2 | iterasi  120 | train loss 0.262 | val loss 0.254 | val acc 88.64% | val F1 84.32
+  epoch  2 | iterasi  140 | train loss 0.118 | val loss 0.241 | val acc 88.92% | val F1 84.12
+  epoch  2 | iterasi  160 | train loss 0.110 | val loss 0.242 | val acc 89.47% | val F1 85.02
+  epoch  2 | iterasi  180 | train loss 0.127 | val loss 0.249 | val acc 88.92% | val F1 85.30
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.034 | val loss 0.261 | val acc 88.64% | val F1 85.44
+  epoch  3 | iterasi  220 | train loss 0.031 | val loss 0.341 | val acc 88.09% | val F1 83.74
+  epoch  3 | iterasi  240 | train loss 0.064 | val loss 0.321 | val acc 88.37% | val F1 84.02
+  epoch  3 | iterasi  260 | train loss 0.016 | val loss 0.302 | val acc 88.92% | val F1 85.60
+  epoch  3 | iterasi  280 | train loss 0.080 | val loss 0.407 | val acc 86.43% | val F1 80.12
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.062 | val loss 0.437 | val acc 85.87% | val F1 83.49
+  epoch  4 | iterasi  320 | train loss 0.022 | val loss 0.407 | val acc 85.32% | val F1 80.39
+  epoch  4 | iterasi  340 | train loss 0.005 | val loss 0.351 | val acc 87.81% | val F1 83.42
+  epoch  4 | iterasi  360 | train loss 0.009 | val loss 0.407 | val acc 89.20% | val F1 86.75
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.012 | val loss 0.344 | val acc 89.20% | val F1 84.41
+  epoch  5 | iterasi  400 | train loss 0.018 | val loss 0.367 | val acc 87.81% | val F1 82.45
+  epoch  5 | iterasi  420 | train loss 0.012 | val loss 0.437 | val acc 86.43% | val F1 80.35
+  epoch  5 | iterasi  440 | train loss 0.007 | val loss 0.494 | val acc 87.53% | val F1 82.10
+  epoch  5 | iterasi  460 | train loss 0.009 | val loss 0.446 | val acc 87.26% | val F1 84.79
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.010 | val loss 0.489 | val acc 88.64% | val F1 83.72
+  epoch  6 | iterasi  500 | train loss 0.006 | val loss 0.493 | val acc 86.98% | val F1 81.82
+  epoch  6 | iterasi  520 | train loss 0.010 | val loss 0.451 | val acc 86.98% | val F1 82.12
+  epoch  6 | iterasi  540 | train loss 0.042 | val loss 0.559 | val acc 84.21% | val F1 79.61
+  epoch  6 | iterasi  560 | train loss 0.047 | val loss 0.505 | val acc 87.53% | val F1 83.07
+  -- epoch 6 selesai, waktu berjalan 6.8 menit
+  epoch  7 | iterasi  580 | train loss 0.019 | val loss 0.572 | val acc 84.76% | val F1 81.41
+  epoch  7 | iterasi  600 | train loss 0.022 | val loss 0.636 | val acc 84.49% | val F1 76.30
+  epoch  7 | iterasi  620 | train loss 0.028 | val loss 0.453 | val acc 88.92% | val F1 84.96
+  epoch  7 | iterasi  640 | train loss 0.014 | val loss 0.489 | val acc 88.37% | val F1 83.23
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.005 | val loss 0.436 | val acc 87.53% | val F1 82.32
+  epoch  8 | iterasi  680 | train loss 0.008 | val loss 0.431 | val acc 86.43% | val F1 82.96
+  epoch  8 | iterasi  700 | train loss 0.002 | val loss 0.558 | val acc 84.21% | val F1 77.15
+  epoch  8 | iterasi  720 | train loss 0.002 | val loss 0.469 | val acc 88.37% | val F1 83.31
+  epoch  8 | iterasi  740 | train loss 0.006 | val loss 0.434 | val acc 87.53% | val F1 82.77
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.002 | val loss 0.397 | val acc 89.20% | val F1 85.59
+  epoch  9 | iterasi  780 | train loss 0.002 | val loss 0.442 | val acc 88.92% | val F1 85.15
+  epoch  9 | iterasi  800 | train loss 0.002 | val loss 0.466 | val acc 88.37% | val F1 83.64
+  epoch  9 | iterasi  820 | train loss 0.002 | val loss 0.501 | val acc 88.37% | val F1 83.15
+  epoch  9 | iterasi  840 | train loss 0.002 | val loss 0.477 | val acc 88.09% | val F1 83.04
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.001 | val loss 0.461 | val acc 88.64% | val F1 84.06
+  epoch 10 | iterasi  880 | train loss 0.006 | val loss 0.486 | val acc 88.09% | val F1 83.18
+  epoch 10 | iterasi  900 | train loss 0.003 | val loss 0.472 | val acc 88.92% | val F1 84.47
+  epoch 10 | iterasi  920 | train loss 0.001 | val loss 0.496 | val acc 88.37% | val F1 83.28
+  epoch 10 | iterasi  940 | train loss 0.000 | val loss 0.459 | val acc 88.09% | val F1 82.91
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 140 (val loss terendah 0.2407) | A1 model akhir: iterasi 940 (val loss 0.4594)
+  checkpoint iterasi 140 | fold ditahan F1 79.62 | test acc 87.74, F1 83.40 | 11.3 menit
+
+[fold 8] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.509 | val loss 0.616 | val acc 82.83% | val F1 77.49
+  epoch  1 | iterasi   40 | train loss 0.386 | val loss 0.314 | val acc 87.81% | val F1 82.33
+  epoch  1 | iterasi   60 | train loss 0.529 | val loss 0.311 | val acc 86.98% | val F1 80.99
+  epoch  1 | iterasi   80 | train loss 0.477 | val loss 0.275 | val acc 88.37% | val F1 83.53
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.653 | val loss 0.278 | val acc 88.09% | val F1 85.79
+  epoch  2 | iterasi  120 | train loss 0.242 | val loss 0.238 | val acc 90.30% | val F1 86.00
+  epoch  2 | iterasi  140 | train loss 0.147 | val loss 0.240 | val acc 89.75% | val F1 85.27
+  epoch  2 | iterasi  160 | train loss 0.083 | val loss 0.261 | val acc 89.20% | val F1 87.19
+  epoch  2 | iterasi  180 | train loss 0.255 | val loss 0.280 | val acc 88.09% | val F1 82.88
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.077 | val loss 0.266 | val acc 87.53% | val F1 83.38
+  epoch  3 | iterasi  220 | train loss 0.099 | val loss 0.256 | val acc 89.75% | val F1 86.27
+  epoch  3 | iterasi  240 | train loss 0.026 | val loss 0.256 | val acc 90.58% | val F1 86.98
+  epoch  3 | iterasi  260 | train loss 0.023 | val loss 0.277 | val acc 89.75% | val F1 87.19
+  epoch  3 | iterasi  280 | train loss 0.010 | val loss 0.318 | val acc 88.37% | val F1 83.67
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.030 | val loss 0.336 | val acc 86.98% | val F1 83.46
+  epoch  4 | iterasi  320 | train loss 0.013 | val loss 0.317 | val acc 88.37% | val F1 83.84
+  epoch  4 | iterasi  340 | train loss 0.015 | val loss 0.317 | val acc 88.37% | val F1 83.61
+  epoch  4 | iterasi  360 | train loss 0.006 | val loss 0.321 | val acc 89.47% | val F1 86.40
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.008 | val loss 0.306 | val acc 89.20% | val F1 85.12
+  epoch  5 | iterasi  400 | train loss 0.011 | val loss 0.326 | val acc 89.75% | val F1 85.45
+  epoch  5 | iterasi  420 | train loss 0.020 | val loss 0.317 | val acc 89.75% | val F1 85.60
+  epoch  5 | iterasi  440 | train loss 0.008 | val loss 0.345 | val acc 89.20% | val F1 85.01
+  epoch  5 | iterasi  460 | train loss 0.008 | val loss 0.340 | val acc 90.03% | val F1 86.75
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.011 | val loss 0.359 | val acc 89.20% | val F1 85.01
+  epoch  6 | iterasi  500 | train loss 0.009 | val loss 0.356 | val acc 89.75% | val F1 85.46
+  epoch  6 | iterasi  520 | train loss 0.001 | val loss 0.353 | val acc 90.30% | val F1 86.74
+  epoch  6 | iterasi  540 | train loss 0.002 | val loss 0.355 | val acc 90.30% | val F1 86.76
+  epoch  6 | iterasi  560 | train loss 0.001 | val loss 0.350 | val acc 90.58% | val F1 87.21
+  -- epoch 6 selesai, waktu berjalan 6.8 menit
+  epoch  7 | iterasi  580 | train loss 0.001 | val loss 0.393 | val acc 89.20% | val F1 85.01
+  epoch  7 | iterasi  600 | train loss 0.001 | val loss 0.375 | val acc 90.58% | val F1 86.85
+  epoch  7 | iterasi  620 | train loss 0.001 | val loss 0.377 | val acc 90.03% | val F1 86.39
+  epoch  7 | iterasi  640 | train loss 0.003 | val loss 0.362 | val acc 90.03% | val F1 86.02
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.002 | val loss 0.386 | val acc 90.03% | val F1 86.15
+  epoch  8 | iterasi  680 | train loss 0.001 | val loss 0.396 | val acc 90.03% | val F1 86.33
+  epoch  8 | iterasi  700 | train loss 0.005 | val loss 0.398 | val acc 89.75% | val F1 85.83
+  epoch  8 | iterasi  720 | train loss 0.000 | val loss 0.388 | val acc 90.58% | val F1 87.14
+  epoch  8 | iterasi  740 | train loss 0.001 | val loss 0.389 | val acc 89.75% | val F1 86.18
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.004 | val loss 0.405 | val acc 88.09% | val F1 83.10
+  epoch  9 | iterasi  780 | train loss 0.001 | val loss 0.394 | val acc 89.75% | val F1 85.60
+  epoch  9 | iterasi  800 | train loss 0.002 | val loss 0.402 | val acc 90.03% | val F1 86.30
+  epoch  9 | iterasi  820 | train loss 0.001 | val loss 0.407 | val acc 89.47% | val F1 85.75
+  epoch  9 | iterasi  840 | train loss 0.003 | val loss 0.402 | val acc 90.30% | val F1 86.92
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.001 | val loss 0.440 | val acc 88.92% | val F1 84.68
+  epoch 10 | iterasi  880 | train loss 0.002 | val loss 0.407 | val acc 89.47% | val F1 85.90
+  epoch 10 | iterasi  900 | train loss 0.000 | val loss 0.421 | val acc 90.30% | val F1 87.21
+  epoch 10 | iterasi  920 | train loss 0.001 | val loss 0.406 | val acc 90.30% | val F1 86.90
+  epoch 10 | iterasi  940 | train loss 0.000 | val loss 0.411 | val acc 89.75% | val F1 86.05
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 120 (val loss terendah 0.2376) | A1 model akhir: iterasi 940 (val loss 0.4110)
+  checkpoint iterasi 120 | fold ditahan F1 81.93 | test acc 88.30, F1 83.92 | 11.3 menit
+
+[fold 9] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.514 | val loss 0.572 | val acc 84.21% | val F1 80.49
+  epoch  1 | iterasi   40 | train loss 0.368 | val loss 0.325 | val acc 88.09% | val F1 83.54
+  epoch  1 | iterasi   60 | train loss 0.736 | val loss 0.273 | val acc 88.92% | val F1 84.26
+  epoch  1 | iterasi   80 | train loss 0.614 | val loss 0.273 | val acc 89.20% | val F1 85.20
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.180 | val loss 0.265 | val acc 89.20% | val F1 85.28
+  epoch  2 | iterasi  120 | train loss 0.226 | val loss 0.251 | val acc 89.47% | val F1 86.81
+  epoch  2 | iterasi  140 | train loss 0.198 | val loss 0.245 | val acc 88.64% | val F1 84.25
+  epoch  2 | iterasi  160 | train loss 0.104 | val loss 0.253 | val acc 87.26% | val F1 81.93
+  epoch  2 | iterasi  180 | train loss 0.204 | val loss 0.257 | val acc 89.47% | val F1 85.34
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.139 | val loss 0.240 | val acc 89.75% | val F1 86.36
+  epoch  3 | iterasi  220 | train loss 0.207 | val loss 0.280 | val acc 87.26% | val F1 82.24
+  epoch  3 | iterasi  240 | train loss 0.027 | val loss 0.268 | val acc 89.47% | val F1 85.48
+  epoch  3 | iterasi  260 | train loss 0.032 | val loss 0.402 | val acc 85.60% | val F1 78.74
+  epoch  3 | iterasi  280 | train loss 0.145 | val loss 0.319 | val acc 88.64% | val F1 84.37
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.011 | val loss 0.299 | val acc 88.64% | val F1 84.95
+  epoch  4 | iterasi  320 | train loss 0.013 | val loss 0.379 | val acc 86.43% | val F1 80.25
+  epoch  4 | iterasi  340 | train loss 0.030 | val loss 0.344 | val acc 88.64% | val F1 83.67
+  epoch  4 | iterasi  360 | train loss 0.011 | val loss 0.360 | val acc 89.20% | val F1 84.74
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.066 | val loss 0.363 | val acc 89.20% | val F1 84.54
+  epoch  5 | iterasi  400 | train loss 0.021 | val loss 0.501 | val acc 87.53% | val F1 86.32
+  epoch  5 | iterasi  420 | train loss 0.101 | val loss 0.405 | val acc 86.98% | val F1 82.84
+  epoch  5 | iterasi  440 | train loss 0.077 | val loss 0.377 | val acc 87.53% | val F1 81.52
+  epoch  5 | iterasi  460 | train loss 0.008 | val loss 0.345 | val acc 87.81% | val F1 84.12
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.006 | val loss 0.343 | val acc 87.53% | val F1 82.87
+  epoch  6 | iterasi  500 | train loss 0.003 | val loss 0.372 | val acc 88.92% | val F1 85.17
+  epoch  6 | iterasi  520 | train loss 0.016 | val loss 0.490 | val acc 85.87% | val F1 79.36
+  epoch  6 | iterasi  540 | train loss 0.088 | val loss 0.389 | val acc 87.26% | val F1 81.81
+  epoch  6 | iterasi  560 | train loss 0.003 | val loss 0.395 | val acc 87.26% | val F1 82.42
+  -- epoch 6 selesai, waktu berjalan 6.8 menit
+  epoch  7 | iterasi  580 | train loss 0.006 | val loss 0.387 | val acc 88.37% | val F1 84.37
+  epoch  7 | iterasi  600 | train loss 0.027 | val loss 0.364 | val acc 88.92% | val F1 85.24
+  epoch  7 | iterasi  620 | train loss 0.008 | val loss 0.362 | val acc 88.09% | val F1 83.13
+  epoch  7 | iterasi  640 | train loss 0.001 | val loss 0.422 | val acc 88.09% | val F1 82.84
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.001 | val loss 0.416 | val acc 86.98% | val F1 81.60
+  epoch  8 | iterasi  680 | train loss 0.001 | val loss 0.384 | val acc 88.64% | val F1 84.77
+  epoch  8 | iterasi  700 | train loss 0.003 | val loss 0.397 | val acc 86.98% | val F1 83.43
+  epoch  8 | iterasi  720 | train loss 0.003 | val loss 0.383 | val acc 87.81% | val F1 83.26
+  epoch  8 | iterasi  740 | train loss 0.004 | val loss 0.395 | val acc 88.64% | val F1 83.30
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.005 | val loss 0.434 | val acc 87.81% | val F1 82.08
+  epoch  9 | iterasi  780 | train loss 0.001 | val loss 0.431 | val acc 87.53% | val F1 82.23
+  epoch  9 | iterasi  800 | train loss 0.003 | val loss 0.376 | val acc 88.09% | val F1 82.85
+  epoch  9 | iterasi  820 | train loss 0.001 | val loss 0.404 | val acc 87.81% | val F1 84.09
+  epoch  9 | iterasi  840 | train loss 0.016 | val loss 0.412 | val acc 88.64% | val F1 84.48
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.002 | val loss 0.438 | val acc 87.81% | val F1 82.42
+  epoch 10 | iterasi  880 | train loss 0.001 | val loss 0.449 | val acc 87.53% | val F1 81.73
+  epoch 10 | iterasi  900 | train loss 0.002 | val loss 0.410 | val acc 87.53% | val F1 82.06
+  epoch 10 | iterasi  920 | train loss 0.001 | val loss 0.413 | val acc 88.37% | val F1 84.22
+  epoch 10 | iterasi  940 | train loss 0.002 | val loss 0.425 | val acc 87.81% | val F1 83.45
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 200 (val loss terendah 0.2400) | A1 model akhir: iterasi 940 (val loss 0.4245)
+  checkpoint iterasi 200 | fold ditahan F1 84.49 | test acc 86.91, F1 83.24 | 11.3 menit
+
+[fold 10] latih 1514 segmen | ditahan 168 segmen
+  epoch  1 | iterasi   20 | train loss 0.445 | val loss 0.542 | val acc 85.60% | val F1 79.70
+  epoch  1 | iterasi   40 | train loss 0.712 | val loss 0.314 | val acc 86.98% | val F1 81.02
+  epoch  1 | iterasi   60 | train loss 0.873 | val loss 0.308 | val acc 87.81% | val F1 84.31
+  epoch  1 | iterasi   80 | train loss 0.192 | val loss 0.303 | val acc 87.26% | val F1 82.19
+  -- epoch 1 selesai, waktu berjalan 1.1 menit
+  epoch  2 | iterasi  100 | train loss 0.528 | val loss 0.267 | val acc 91.14% | val F1 87.82
+  epoch  2 | iterasi  120 | train loss 0.410 | val loss 0.261 | val acc 89.75% | val F1 85.76
+  epoch  2 | iterasi  140 | train loss 0.323 | val loss 0.263 | val acc 88.37% | val F1 83.96
+  epoch  2 | iterasi  160 | train loss 0.183 | val loss 0.292 | val acc 86.98% | val F1 84.89
+  epoch  2 | iterasi  180 | train loss 0.117 | val loss 0.334 | val acc 85.87% | val F1 80.68
+  -- epoch 2 selesai, waktu berjalan 2.2 menit
+  epoch  3 | iterasi  200 | train loss 0.121 | val loss 0.274 | val acc 87.26% | val F1 82.94
+  epoch  3 | iterasi  220 | train loss 0.061 | val loss 0.321 | val acc 87.53% | val F1 82.45
+  epoch  3 | iterasi  240 | train loss 0.031 | val loss 0.323 | val acc 88.64% | val F1 83.76
+  epoch  3 | iterasi  260 | train loss 0.043 | val loss 0.411 | val acc 84.76% | val F1 81.87
+  epoch  3 | iterasi  280 | train loss 0.042 | val loss 0.388 | val acc 84.21% | val F1 77.30
+  -- epoch 3 selesai, waktu berjalan 3.4 menit
+  epoch  4 | iterasi  300 | train loss 0.008 | val loss 0.359 | val acc 84.49% | val F1 80.67
+  epoch  4 | iterasi  320 | train loss 0.021 | val loss 0.409 | val acc 86.70% | val F1 81.01
+  epoch  4 | iterasi  340 | train loss 0.082 | val loss 0.362 | val acc 88.37% | val F1 86.00
+  epoch  4 | iterasi  360 | train loss 0.014 | val loss 0.366 | val acc 88.92% | val F1 84.25
+  -- epoch 4 selesai, waktu berjalan 4.5 menit
+  epoch  5 | iterasi  380 | train loss 0.006 | val loss 0.548 | val acc 86.15% | val F1 83.59
+  epoch  5 | iterasi  400 | train loss 0.014 | val loss 0.381 | val acc 88.37% | val F1 85.92
+  epoch  5 | iterasi  420 | train loss 0.013 | val loss 0.510 | val acc 85.04% | val F1 78.29
+  epoch  5 | iterasi  440 | train loss 0.016 | val loss 0.411 | val acc 87.26% | val F1 83.77
+  epoch  5 | iterasi  460 | train loss 0.004 | val loss 0.395 | val acc 88.37% | val F1 83.23
+  -- epoch 5 selesai, waktu berjalan 5.6 menit
+  epoch  6 | iterasi  480 | train loss 0.007 | val loss 0.322 | val acc 89.20% | val F1 85.26
+  epoch  6 | iterasi  500 | train loss 0.006 | val loss 0.343 | val acc 88.64% | val F1 85.28
+  epoch  6 | iterasi  520 | train loss 0.005 | val loss 0.364 | val acc 90.30% | val F1 86.37
+  epoch  6 | iterasi  540 | train loss 0.011 | val loss 0.345 | val acc 89.47% | val F1 86.81
+  epoch  6 | iterasi  560 | train loss 0.008 | val loss 0.350 | val acc 87.81% | val F1 83.33
+  -- epoch 6 selesai, waktu berjalan 6.7 menit
+  epoch  7 | iterasi  580 | train loss 0.007 | val loss 0.363 | val acc 88.37% | val F1 85.46
+  epoch  7 | iterasi  600 | train loss 0.042 | val loss 0.353 | val acc 87.81% | val F1 84.16
+  epoch  7 | iterasi  620 | train loss 0.004 | val loss 0.401 | val acc 89.47% | val F1 85.48
+  epoch  7 | iterasi  640 | train loss 0.006 | val loss 0.391 | val acc 86.70% | val F1 84.15
+  -- epoch 7 selesai, waktu berjalan 7.8 menit
+  epoch  8 | iterasi  660 | train loss 0.003 | val loss 0.440 | val acc 88.37% | val F1 83.31
+  epoch  8 | iterasi  680 | train loss 0.004 | val loss 0.411 | val acc 88.92% | val F1 84.97
+  epoch  8 | iterasi  700 | train loss 0.027 | val loss 0.403 | val acc 86.15% | val F1 82.23
+  epoch  8 | iterasi  720 | train loss 0.006 | val loss 0.485 | val acc 88.64% | val F1 84.49
+  epoch  8 | iterasi  740 | train loss 0.003 | val loss 0.444 | val acc 87.26% | val F1 82.90
+  -- epoch 8 selesai, waktu berjalan 9.0 menit
+  epoch  9 | iterasi  760 | train loss 0.001 | val loss 0.440 | val acc 88.64% | val F1 84.32
+  epoch  9 | iterasi  780 | train loss 0.010 | val loss 0.474 | val acc 88.09% | val F1 85.05
+  epoch  9 | iterasi  800 | train loss 0.001 | val loss 0.422 | val acc 89.47% | val F1 85.58
+  epoch  9 | iterasi  820 | train loss 0.002 | val loss 0.526 | val acc 88.37% | val F1 86.09
+  epoch  9 | iterasi  840 | train loss 0.003 | val loss 0.527 | val acc 86.43% | val F1 82.47
+  -- epoch 9 selesai, waktu berjalan 10.1 menit
+  epoch 10 | iterasi  860 | train loss 0.007 | val loss 0.538 | val acc 87.53% | val F1 82.75
+  epoch 10 | iterasi  880 | train loss 0.003 | val loss 0.587 | val acc 86.98% | val F1 81.47
+  epoch 10 | iterasi  900 | train loss 0.001 | val loss 0.497 | val acc 88.09% | val F1 83.32
+  epoch 10 | iterasi  920 | train loss 0.001 | val loss 0.495 | val acc 89.75% | val F1 86.67
+  epoch 10 | iterasi  940 | train loss 0.001 | val loss 0.504 | val acc 89.20% | val F1 85.31
+  -- epoch 10 selesai, waktu berjalan 11.3 menit
+  A0 checkpoint: iterasi 120 (val loss terendah 0.2606) | A1 model akhir: iterasi 940 (val loss 0.5038)
+  checkpoint iterasi 120 | fold ditahan F1 86.03 | test acc 88.02, F1 83.31 | 11.3 menit
+
+===========================================================================
+Xception — RINGKASAN (rata-rata ± SD 10 fold)
+===========================================================================
+  cv_accuracy                 :  86.80 ± 1.57
+  cv_precision                :  82.02 ± 2.10
+  cv_recall                   :  81.47 ± 2.51
+  cv_f1                       :  81.74 ± 2.28
+  test_accuracy               :  87.49 ± 0.66
+  test_precision              :  83.22 ± 0.88
+  test_recall                 :  82.85 ± 0.88
+  test_f1                     :  83.03 ± 0.78
+  test_walking_precision      :  90.96 ± 1.83
+  test_walking_recall         :  89.19 ± 3.14
+  test_walking_f1             :  90.01 ± 1.07
+  test_shuffling_precision    :  65.62 ± 3.79
+  test_shuffling_recall       :  64.76 ± 4.35
+  test_shuffling_f1           :  65.00 ± 1.69
+  test_standing_precision     :  93.10 ± 1.18
+  test_standing_recall        :  94.59 ± 0.87
+  test_standing_f1            :  93.83 ± 0.42
+
+===========================================================================
+MENGEMAS HASIL
+===========================================================================
+Tersimpan: /kaggle/working/hasil_03e_Xception.zip

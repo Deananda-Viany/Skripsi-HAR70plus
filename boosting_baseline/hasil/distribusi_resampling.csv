@@ -1,0 +1,4 @@
+subset,downsampling,upsampling,tanpa perubahan
+train,840,838,4
+val,181,180,0
+test,179,180,0

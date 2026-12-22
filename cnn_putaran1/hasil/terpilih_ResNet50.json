@@ -1,0 +1,10 @@
+{
+  "network": "ResNet50",
+  "solver": "sgdm",
+  "learn_rate": 0.01,
+  "seed": 44,
+  "jumlah_konfigurasi_seri": 1,
+  "mode_uji": false,
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.30"
+}

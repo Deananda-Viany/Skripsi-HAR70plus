@@ -1,0 +1,4 @@
+network,solver,learn_rate,lr_head,augmentasi,shuffle,model,seed_terpilih,iterasi_terpakai,training_time_rata2_konfigurasi,Kaya_solver,Kaya_learn_rate,Kaya_training_time,putaran1_solver,putaran1_learn_rate,putaran1_training_time_rata2,training_time_model_terpilih,pelatihan_pertama_sesi
+ResNet18,sgdm,0.01,head 1x,translasi +-30 px,every-epoch,checkpoint val loss terendah,43,940,2 min 19 sec,sgdm,0.01,3 min 18 sec,sgdm,0.01,2 min 40 sec,2 min 19 sec,
+Xception,adam,0.0001,head 1x,tanpa augmentasi,once,checkpoint val loss terendah,44,140,11 min 32 sec,sgdm,0.01,9 min 48 sec,adam,0.0001,13 min 9 sec,11 min 30 sec,
+ResNet50,sgdm,0.01,head 1x,tanpa augmentasi,every-epoch,checkpoint val loss terendah,42,600,4 min 52 sec,sgdm,0.001,10 min 41 sec,sgdm,0.01,4 min 48 sec,4 min 52 sec,

@@ -1,0 +1,2 @@
+jumlah_segmen,jumlah_sumbu,panjang_target,dasar_panjang_target,downsampling,upsampling,representasi,jumlah_kolom,dtype,memori_MiB,waktu_proses_detik,persentase_padding_simulasi
+2402,6,208,Median training,Polyphase resampling,Linear interpolation,Flattening,1248,float32,11.435302734375,3.01011908298824,96.8760756208113

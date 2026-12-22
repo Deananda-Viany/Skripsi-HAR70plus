@@ -1,0 +1,4 @@
+subset,jumlah_segmen,jumlah_kolom
+train,1682,1248
+val,361,1248
+test,359,1248

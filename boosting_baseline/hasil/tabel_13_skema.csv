@@ -1,0 +1,14 @@
+skema,nama,accuracy,precision,recall,f1
+1,ResNet-18 + XGBoost,88.86,84.96,85.16,85.06
+2,ResNet-18 + LightGBM,86.63,81.98,82.05,82.01
+3,Xception + XGBoost,86.63,81.65,80.52,81.08
+4,Xception + LightGBM,87.47,82.94,82.11,82.52
+5,ResNet-50 + XGBoost,87.74,83.45,83.16,83.3
+6,ResNet-50 + LightGBM,88.3,84.18,84.29,84.23
+7,ResNet-18,89.14,85.65,86.73,86.19
+8,Xception,88.58,84.35,84.11,84.23
+9,ResNet-50,87.47,83.21,84.45,83.83
+10,Statistik + XGBoost,90.53,87.12,86.21,86.67
+11,Statistik + LightGBM,88.86,84.67,83.3,83.98
+12,Baseline XGBoost,86.07,83.63,78.46,80.96
+13,Baseline LightGBM,84.68,80.77,76.07,78.35

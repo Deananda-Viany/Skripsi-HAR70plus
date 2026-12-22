@@ -1,0 +1,2 @@
+network,train_acc,val_acc,test_acc,Kaya_train,Kaya_val,Kaya_test,v3_seed,v3_train,v3_val,v3_test
+ResNet50,91.08,89.2,88.58,100.0,86.6,89.1,43,95.84,89.75,88.02

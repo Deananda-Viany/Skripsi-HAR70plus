@@ -1,0 +1,9 @@
+skema,nama,waktu_latih_detik,waktu_uji_total_detik,waktu_uji_per_segmen_ms,jumlah_segmen_test
+1,ResNet18 + XGBoost,1.9123,0.0012,0.0034,359
+2,ResNet18 + LightGBM,1.1692,0.0012,0.0034,359
+3,Xception + XGBoost,8.5526,0.002,0.0055,359
+4,Xception + LightGBM,1.2882,0.0017,0.0046,359
+5,ResNet50 + XGBoost,16.0224,0.0027,0.0076,359
+6,ResNet50 + LightGBM,6.1722,0.0023,0.0064,359
+10,Statistik + XGBoost,2.1939,0.0021,0.006,359
+11,Statistik + LightGBM,1.1828,0.0025,0.007,359

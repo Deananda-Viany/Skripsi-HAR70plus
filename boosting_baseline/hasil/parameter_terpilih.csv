@@ -1,0 +1,3 @@
+skema,nama,n_estimators,max_depth,learning_rate,f1_cv_rata2,f1_cv_sd,waktu_grid_detik,num_leaves
+12,Baseline XGBoost,1024,3,0.1,79.01942346956979,3.9253611554342958,888.5284159999574,
+13,Baseline LightGBM,1024,3,0.5,79.1189779978554,2.6518514802637534,323.2521744159749,8.0

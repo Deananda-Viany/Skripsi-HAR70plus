@@ -1,0 +1,2 @@
+network,solver,learn_rate,seed_terpilih,iterasi_terpakai,training_time_model_terpilih,training_time_rata2_konfigurasi,durasi_detik_model_terpilih,Kaya_solver,Kaya_learn_rate,Kaya_training_time,v3_solver,v3_learn_rate,v3_training_time_rata2
+ResNet50,sgdm,0.01,44,340,4 min 43 sec,4 min 48 sec,283.3,sgdm,0.001,10 min 41 sec,sgdm,0.001,4 min 45 sec

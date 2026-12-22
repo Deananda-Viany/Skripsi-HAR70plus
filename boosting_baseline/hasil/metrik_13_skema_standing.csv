@@ -1,0 +1,14 @@
+skema,nama,label,kelas,precision,recall,f1,support
+1,ResNet-18 + XGBoost,6,standing,94.25,95.35,94.8,172
+2,ResNet-18 + LightGBM,6,standing,93.14,94.77,93.95,172
+3,Xception + XGBoost,6,standing,91.71,96.51,94.05,172
+4,Xception + LightGBM,6,standing,92.22,96.51,94.32,172
+5,ResNet-50 + XGBoost,6,standing,93.26,96.51,94.86,172
+6,ResNet-50 + LightGBM,6,standing,93.75,95.93,94.83,172
+7,ResNet-18,6,standing,94.8,95.35,95.07,172
+8,Xception,6,standing,94.25,95.35,94.8,172
+9,ResNet-50,6,standing,95.78,92.44,94.08,172
+10,Statistik + XGBoost,6,standing,94.92,97.67,96.28,172
+11,Statistik + LightGBM,6,standing,94.92,97.67,96.28,172
+12,Baseline XGBoost,6,standing,86.67,98.26,92.1,172
+13,Baseline LightGBM,6,standing,86.67,98.26,92.1,172

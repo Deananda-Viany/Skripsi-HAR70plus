@@ -1,0 +1,9 @@
+skema,nama,classifier,jumlah_fitur,n_estimators,max_depth,learning_rate,num_leaves,f1_cv_rata2,f1_cv_sd
+1,ResNet18 + XGBoost,XGBoost,512,100,5,0.1,-,89.5,2.74
+2,ResNet18 + LightGBM,LightGBM,512,100,5,0.1,32,89.12,2.96
+3,Xception + XGBoost,XGBoost,2048,1024,3,0.5,-,95.18,2.04
+4,Xception + LightGBM,LightGBM,2048,100,5,0.5,32,95.46,1.59
+5,ResNet50 + XGBoost,XGBoost,2048,1024,5,0.1,-,95.27,0.84
+6,ResNet50 + LightGBM,LightGBM,2048,1024,5,0.1,32,94.79,1.46
+10,Statistik + XGBoost,XGBoost,190,1024,3,0.5,-,88.23,2.52
+11,Statistik + LightGBM,LightGBM,190,1024,3,0.5,8,87.65,3.2

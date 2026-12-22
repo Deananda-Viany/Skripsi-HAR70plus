@@ -1,0 +1,1 @@
+Catatan Table II: kolom utama training_time_rata2_konfigurasi = rata-rata waktu latih 3 seed konfigurasi terpilih. Kolom training_time_model_terpilih adalah waktu satu pelatihan; bila pelatihan_pertama_sesi = ya, waktunya memuat tambahan waktu awal sesi Kaggle (pelatihan pertama di setiap sesi lebih lama, misalnya ResNet18: 181,7 detik vs 147–150 detik pada 17 pelatihan lain).

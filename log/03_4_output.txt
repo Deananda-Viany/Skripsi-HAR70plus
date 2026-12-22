@@ -1,0 +1,165 @@
+
+===========================================================================
+CADANGAN HASIL GABUNG LAMA
+===========================================================================
+6 file disalin ke cnn_final/cadangan_gabung_lama/
+  hasil/tabel_kandidatr2.csv: ada
+  hasil/tabel_II_hyperparameter.csv: ada
+  hasil/tabel_II_catatan.txt: ada
+  hasil/tabel_III_accuracy.csv: ada
+  hasil/tabel_IV_test.csv: ada
+  gambar/fig4_metrik_cnn_test.png: ada
+
+===========================================================================
+MEMBACA HASIL PUTARAN 2 PER CNN
+===========================================================================
+Folder: /Users/deanandavianymanalu/Downloads/SKRIPSI/Skripsi-HAR70+/cnn_final
+CNN tersedia     : ['ResNet18', 'Xception', 'ResNet50']
+  ResNet18: mode_uji=False | torch 2.11.0+cu130 | timm 1.0.30
+  Xception: mode_uji=False | torch 2.11.0+cu130 | timm 1.0.30
+  ResNet50: mode_uji=False | torch 2.11.0+cu130 | timm 1.0.30
+
+===========================================================================
+PEMERIKSAAN ULANG
+===========================================================================
+  ResNet18: pemilihan dihitung ulang = B0 C1 D1 A0, seed 43 -> SAMA dengan hasil pelatihan
+  ResNet18: (B0,C0,D0,A0) seed 42 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  ResNet18: (B0,C0,D0,A0) seed 43 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  ResNet18: (B0,C0,D0,A0) seed 44 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  ResNet18: metrik test dari prediksi_ResNet18.csv -> selisih maks. dengan tabel_IV = 0.00
+  ResNet18: fitur GAP 2402 x 512 | gap_index 2402 baris
+  ResNet18: kolom putaran 1 vs cnn_putaran1/hasil/tabel_III_/IV_ -> selisih maks. 0.00
+  Xception: pemilihan dihitung ulang = B0 C0 D0 A0, seed 44 -> SAMA dengan hasil pelatihan
+  Xception: (B0,C0,D0,A0) seed 42 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  Xception: (B0,C0,D0,A0) seed 43 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  Xception: (B0,C0,D0,A0) seed 44 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  Xception: metrik test dari prediksi_Xception.csv -> selisih maks. dengan tabel_IV = 0.00
+  Xception: fitur GAP 2402 x 2048 | gap_index 2402 baris
+  Xception: kolom putaran 1 vs cnn_putaran1/hasil/tabel_III_/IV_ -> selisih maks. 0.00
+  ResNet50: pemilihan dihitung ulang = B0 C0 D1 A0, seed 42 -> SAMA dengan hasil pelatihan
+  ResNet50: (B0,C0,D0,A0) seed 42 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  ResNet50: (B0,C0,D0,A0) seed 43 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  ResNet50: (B0,C0,D0,A0) seed 44 vs putaran 1 -> selisih val loss 0.00e+00, val F1 0.00e+00 -> SAMA
+  ResNet50: metrik test dari prediksi_ResNet50.csv -> selisih maks. dengan tabel_IV = 0.00
+  ResNet50: fitur GAP 2402 x 2048 | gap_index 2402 baris
+  ResNet50: kolom putaran 1 vs cnn_putaran1/hasil/tabel_III_/IV_ -> selisih maks. 0.00
+Semua pemeriksaan lolos.
+
+===========================================================================
+TABEL KANDIDAT PUTARAN 2 — rata-rata ± SD metrik VALIDATION (tanpa test)
+===========================================================================
+ network  peringkat B_lr_head C_augmentasi   D_shuffle    A_model       val_acc    val_recall val_precision        val_f1        val_loss   waktu_rata2 putaran1 terpilih
+ResNet18          1        1x    translasi every-epoch checkpoint  89.75 ± 0.96  86.18 ± 2.49  86.48 ± 1.08  86.32 ± 1.64 0.2470 ± 0.0160  2 min 19 sec                ya
+ResNet18          2        1x        tanpa        once checkpoint  89.10 ± 1.05  86.27 ± 2.65  85.25 ± 1.41  85.75 ± 1.98 0.2425 ± 0.0106  2 min 34 sec       ya         
+ResNet18          3        1x        tanpa every-epoch checkpoint  89.10 ± 1.12  85.40 ± 1.95  85.22 ± 1.28  85.31 ± 1.61 0.2355 ± 0.0115  2 min 19 sec                  
+ResNet18          4        1x        tanpa every-epoch      akhir  88.37 ± 2.16  84.99 ± 2.64  84.30 ± 2.76  84.64 ± 2.66 0.3222 ± 0.0473  2 min 19 sec                  
+ResNet18          5        1x    translasi every-epoch      akhir  88.18 ± 1.05  84.28 ± 1.21  84.78 ± 0.65  84.52 ± 0.41 0.2824 ± 0.0205  2 min 19 sec                  
+ResNet18          6        1x    translasi        once checkpoint  88.37 ± 1.21  84.45 ± 2.26  84.36 ± 1.67  84.40 ± 1.90 0.2608 ± 0.0310  2 min 19 sec                  
+ResNet18          7        1x    translasi        once      akhir  88.09 ± 0.83  84.47 ± 1.08  84.30 ± 0.88  84.38 ± 0.76 0.3320 ± 0.0047  2 min 19 sec                  
+ResNet18          8       10x        tanpa        once checkpoint  88.27 ± 1.31  83.71 ± 1.77  85.01 ± 0.94  84.35 ± 1.10 0.3186 ± 0.0646  2 min 19 sec                  
+ResNet18          9        1x        tanpa        once      akhir  88.18 ± 1.39  83.48 ± 2.18  84.20 ± 1.33  83.84 ± 1.74 0.4408 ± 0.0238  2 min 34 sec                  
+ResNet18         10       10x        tanpa every-epoch checkpoint  85.32 ± 1.94  81.45 ± 5.60  81.81 ± 2.58  81.61 ± 4.06 0.3399 ± 0.0629  2 min 19 sec                  
+ResNet18         11       10x        tanpa every-epoch      akhir  83.01 ± 3.19  78.27 ± 3.10  80.01 ± 1.49  79.13 ± 2.31 0.3939 ± 0.0400  2 min 19 sec                  
+ResNet18         12       10x        tanpa        once      akhir  84.40 ± 1.31  75.61 ± 1.95  82.66 ± 2.36  78.95 ± 1.04 0.3979 ± 0.0486  2 min 19 sec                  
+ResNet18         13       10x    translasi        once      akhir 67.77 ± 15.67 62.88 ± 14.94 66.86 ± 12.61 64.75 ± 13.67 0.8402 ± 0.3460  2 min 19 sec                  
+ResNet18         14       10x    translasi        once checkpoint 65.10 ± 16.32 61.80 ± 13.54 66.30 ± 11.91 63.92 ± 12.62 0.9400 ± 0.5156  2 min 19 sec                  
+ResNet18         15       10x    translasi every-epoch checkpoint 67.31 ± 17.75 60.83 ± 18.16 64.44 ± 17.06 62.55 ± 17.61 0.9142 ± 0.6315  2 min 19 sec                  
+ResNet18         16       10x    translasi every-epoch      akhir 65.56 ± 19.37 59.13 ± 15.78 59.74 ± 20.51 59.36 ± 18.16 1.0785 ± 0.6667  2 min 19 sec                  
+Xception          1        1x        tanpa        once checkpoint  89.94 ± 1.31  87.13 ± 1.33  86.55 ± 1.43  86.84 ± 1.19 0.2520 ± 0.0085 11 min 32 sec       ya       ya
+Xception          2        1x    translasi every-epoch checkpoint  90.03 ± 0.73  86.78 ± 1.32  86.47 ± 0.90  86.63 ± 1.07 0.2571 ± 0.0074 11 min 29 sec                  
+Xception          3        1x        tanpa every-epoch checkpoint  89.66 ± 1.37  86.33 ± 2.75  85.80 ± 1.78  86.06 ± 2.26 0.2394 ± 0.0114 11 min 30 sec                  
+Xception          4       10x        tanpa every-epoch checkpoint  89.75 ± 1.00  85.22 ± 2.22  86.14 ± 1.38  85.68 ± 1.70 0.2353 ± 0.0134 11 min 29 sec                  
+Xception          5       10x    translasi every-epoch checkpoint  88.83 ± 1.39  86.03 ± 2.71  84.81 ± 1.93  85.41 ± 2.30 0.2476 ± 0.0042 11 min 27 sec                  
+Xception          6       10x        tanpa every-epoch      akhir  88.55 ± 1.60  85.93 ± 1.76  84.81 ± 1.91  85.37 ± 1.82 0.4656 ± 0.0616 11 min 29 sec                  
+Xception          7        1x    translasi        once checkpoint  88.64 ± 0.73  85.86 ± 1.63  84.71 ± 1.22  85.28 ± 1.42 0.2582 ± 0.0103 11 min 28 sec                  
+Xception          8        1x        tanpa        once      akhir  89.38 ± 0.32  85.06 ± 0.39  85.40 ± 0.55  85.23 ± 0.46 0.4685 ± 0.0597 11 min 32 sec                  
+Xception          9       10x    translasi        once checkpoint  88.73 ± 0.70  84.78 ± 2.34  84.87 ± 0.88  84.82 ± 1.59 0.2598 ± 0.0158 11 min 28 sec                  
+Xception         10       10x    translasi every-epoch      akhir  87.81 ± 0.73  85.10 ± 1.87  84.23 ± 0.57  84.66 ± 1.16 0.5085 ± 0.0507 11 min 27 sec                  
+Xception         11       10x    translasi        once      akhir  88.73 ± 0.80  84.25 ± 0.42  84.82 ± 1.06  84.53 ± 0.66 0.5545 ± 0.0869 11 min 28 sec                  
+Xception         12       10x        tanpa        once checkpoint  88.73 ± 1.89  83.35 ± 3.06  85.17 ± 2.48  84.23 ± 2.37 0.2651 ± 0.0087 11 min 29 sec                  
+Xception         13        1x    translasi every-epoch      akhir  87.26 ± 0.48  84.43 ± 1.51  83.39 ± 0.69  83.91 ± 1.09 0.4318 ± 0.0334 11 min 29 sec                  
+Xception         14       10x        tanpa        once      akhir  88.18 ± 1.12  83.38 ± 2.49  83.82 ± 1.44  83.60 ± 1.86 0.4555 ± 0.0169 11 min 29 sec                  
+Xception         15        1x    translasi        once      akhir  87.72 ± 2.63  82.65 ± 4.47  83.39 ± 3.87  83.01 ± 4.13 0.4894 ± 0.1741 11 min 28 sec                  
+Xception         16        1x        tanpa every-epoch      akhir  87.44 ± 0.70  82.21 ± 0.93  83.47 ± 0.14  82.83 ± 0.48 0.4912 ± 0.0244 11 min 30 sec                  
+ResNet50          1        1x        tanpa every-epoch checkpoint  89.66 ± 0.70  86.45 ± 1.07  85.94 ± 1.12  86.20 ± 1.09 0.2336 ± 0.0018  4 min 52 sec                ya
+ResNet50          2        1x    translasi        once checkpoint  89.66 ± 0.97  85.88 ± 1.28  86.25 ± 1.34  86.06 ± 1.01 0.2568 ± 0.0012  4 min 52 sec                  
+ResNet50          3        1x    translasi every-epoch checkpoint  89.10 ± 0.58  86.08 ± 1.04  85.73 ± 0.79  85.90 ± 0.50 0.2587 ± 0.0065  4 min 52 sec                  
+ResNet50          4        1x        tanpa        once checkpoint  89.66 ± 0.80  85.43 ± 0.35  85.96 ± 1.35  85.69 ± 0.70 0.2431 ± 0.0045   5 min 3 sec       ya         
+ResNet50          5        1x    translasi        once      akhir  88.83 ± 0.70  85.16 ± 0.94  85.32 ± 1.06  85.23 ± 0.54 0.2724 ± 0.0232  4 min 52 sec                  
+ResNet50          6        1x        tanpa every-epoch      akhir  87.44 ± 0.42  83.62 ± 2.46  83.36 ± 1.27  83.48 ± 1.84 0.3558 ± 0.0469  4 min 52 sec                  
+ResNet50          7        1x    translasi every-epoch      akhir  86.80 ± 0.70  83.09 ± 3.70  83.69 ± 1.00  83.37 ± 2.34 0.3124 ± 0.0476  4 min 52 sec                  
+ResNet50          8       10x        tanpa        once checkpoint  86.61 ± 3.72  82.31 ± 4.52  83.09 ± 3.70  82.69 ± 4.11 0.3193 ± 0.0705  4 min 48 sec                  
+ResNet50          9       10x        tanpa every-epoch checkpoint  86.24 ± 3.11  81.00 ± 2.22  83.44 ± 2.64  82.20 ± 2.42 0.3310 ± 0.0829  4 min 49 sec                  
+ResNet50         10        1x        tanpa        once      akhir  87.17 ± 0.42  81.44 ± 1.30  82.43 ± 0.44  81.93 ± 0.86 0.4736 ± 0.0308   5 min 3 sec                  
+ResNet50         11       10x        tanpa        once      akhir  85.87 ± 1.27  80.31 ± 2.68  81.51 ± 1.55  80.90 ± 2.09 0.3518 ± 0.0449  4 min 48 sec                  
+ResNet50         12       10x        tanpa every-epoch      akhir  85.04 ± 2.16  80.06 ± 5.22  81.39 ± 2.35  80.70 ± 3.74 0.3690 ± 0.0454  4 min 49 sec                  
+ResNet50         13       10x    translasi every-epoch checkpoint  75.90 ± 6.53  70.35 ± 8.71  74.64 ± 7.70  72.40 ± 7.99 0.8164 ± 0.3184  4 min 49 sec                  
+ResNet50         14       10x    translasi every-epoch      akhir  73.50 ± 3.62  69.22 ± 6.96  71.56 ± 3.49  70.34 ± 5.23 0.7831 ± 0.2816  4 min 49 sec                  
+ResNet50         15       10x    translasi        once      akhir  73.22 ± 4.51  66.99 ± 1.75  70.82 ± 3.51  68.83 ± 2.11 0.6869 ± 0.1845  4 min 49 sec                  
+ResNet50         16       10x    translasi        once checkpoint  73.41 ± 5.82  66.70 ± 5.41  69.45 ± 6.74  68.04 ± 6.03 0.6792 ± 0.1477  4 min 49 sec                  
+
+===========================================================================
+TABEL II — Hyperparameter CNN final dan waktu pelatihan (padanan Kaya Table II)
+===========================================================================
+ network solver  learn_rate lr_head        augmentasi     shuffle                        model  seed_terpilih  iterasi_terpakai training_time_rata2_konfigurasi Kaya_solver  Kaya_learn_rate Kaya_training_time putaran1_solver  putaran1_learn_rate putaran1_training_time_rata2 training_time_model_terpilih pelatihan_pertama_sesi
+ResNet18   sgdm      0.0100 head 1x translasi +-30 px every-epoch checkpoint val loss terendah             43               940                    2 min 19 sec        sgdm            0.010       3 min 18 sec            sgdm               0.0100                 2 min 40 sec                 2 min 19 sec                       
+Xception   adam      0.0001 head 1x  tanpa augmentasi        once checkpoint val loss terendah             44               140                   11 min 32 sec        sgdm            0.010       9 min 48 sec            adam               0.0001                 13 min 9 sec                11 min 30 sec                       
+ResNet50   sgdm      0.0100 head 1x  tanpa augmentasi every-epoch checkpoint val loss terendah             42               600                    4 min 52 sec        sgdm            0.001      10 min 41 sec            sgdm               0.0100                 4 min 48 sec                 4 min 52 sec                       
+
+Catatan Table II: kolom utama training_time_rata2_konfigurasi = rata-rata waktu latih 3 seed konfigurasi (B, C, D) terpilih; putaran1_training_time_rata2 juga rata-rata 3 seed. Jenis model A tidak menambah waktu latih (kedua state berasal dari pelatihan yang sama). Kolom training_time_model_terpilih adalah waktu satu pelatihan; bila pelatihan_pertama_sesi = ya, waktunya memuat tambahan waktu awal sesi Kaggle. Kecepatan mesin Kaggle dapat berbeda antarsesi.
+
+===========================================================================
+TABEL III — Accuracy train, validation, test CNN final (padanan Kaya Table III)
+===========================================================================
+ network  train_acc  val_acc  test_acc  Kaya_train  Kaya_val  Kaya_test  putaran1_train  putaran1_val  putaran1_test
+ResNet18      91.26    90.30     89.14        99.0      88.0       90.8           90.78         88.37          88.30
+Xception      94.35    89.47     88.58       100.0      87.5       90.8           94.35         89.47          88.58
+ResNet50      95.36    88.92     87.47       100.0      86.6       89.1           91.08         89.20          88.58
+
+===========================================================================
+TABEL IV — Metrik data test CNN final (padanan Kaya Table IV)
+===========================================================================
+ network  test_acc  test_recall  test_precision  test_f1  Kaya_acc  Kaya_recall  Kaya_precision  Kaya_f1  putaran1_acc  putaran1_recall  putaran1_precision  putaran1_f1
+ResNet18     89.14        86.73           85.65    86.19      90.8        85.90            88.9    87.37         88.30            84.03               84.36        84.19
+Xception     88.58        84.11           84.35    84.23      90.8        87.20            87.2    87.20         88.58            84.11               84.35        84.23
+ResNet50     87.47        84.45           83.21    83.83      89.1        83.77            85.6    84.67         88.58            84.82               84.71        84.76
+
+Selisih test F1: CNN final − Kaya | − putaran 1
+  ResNet18: 86.19 − 87.37 = -1.18 | − 84.19 = +2.00
+  Xception: 84.23 − 87.20 = -2.97 | − 84.23 = +0.00
+  ResNet50: 83.83 − 84.67 = -0.84 | − 84.76 = -0.93
+
+===========================================================================
+FIG. 4
+===========================================================================
+Tersimpan: cnn_final/gambar/fig4_metrik_cnn_test.png
+
+===========================================================================
+PEMERIKSAAN KETERULANGAN — dibandingkan dengan hasil gabung lama
+===========================================================================
+
+--- tabel_kandidat.csv (vs tabel_kandidatr2.csv) ---
+Baris baru 48, lama 48 | kolom dibandingkan: 14
+Kolom lama yang tidak ditampilkan lagi: -
+
+--- tabel_II_hyperparameter.csv (vs tabel_II_hyperparameter.csv) ---
+Baris baru 3, lama 3 | kolom dibandingkan: 18
+Kolom lama yang tidak ditampilkan lagi: ['v3_solver', 'v3_learn_rate', 'v3_training_time_rata2']
+
+--- tabel_III_accuracy.csv (vs tabel_III_accuracy.csv) ---
+Baris baru 3, lama 3 | kolom dibandingkan: 10
+Kolom lama yang tidak ditampilkan lagi: ['v3_train', 'v3_val', 'v3_test']
+
+--- tabel_IV_test.csv (vs tabel_IV_test.csv) ---
+Baris baru 3, lama 3 | kolom dibandingkan: 13
+Kolom lama yang tidak ditampilkan lagi: ['v3_acc', 'v3_recall', 'v3_precision', 'v3_f1']
+
+RINGKASAN:
+  tabel_kandidat.csv          : SAMA
+  tabel_II_hyperparameter.csv : SAMA
+  tabel_III_accuracy.csv      : SAMA
+  tabel_IV_test.csv           : SAMA
+  tabel_II_catatan.txt        : tidak dibandingkan (teks sengaja diubah)
+  fig4_metrik_cnn_test.png    : tidak dibandingkan (judul gambar sengaja diubah)
+
+Semua tabel SAMA dengan hasil gabung lama (kolom hasil lama tidak dibandingkan).

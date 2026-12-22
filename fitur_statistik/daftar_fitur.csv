@@ -1,0 +1,191 @@
+nama_kolom,jenis_fitur,level,sinyal_sensor,rumus_singkat,sumber
+back_x_min,minimum,sinyal,back_x,min(x),Tran dkk. 2023 Pers. 4
+back_x_max,maximum,sinyal,back_x,max(x),Tran dkk. 2023 Pers. 4
+back_x_std,standard deviation,sinyal,back_x,"sqrt((1/N) sum (x_i - mean)^2), ddof=0",Tran dkk. 2023 Pers. 2; Amjad 2021 Pers. 4
+back_x_median_abs,median absolute value,sinyal,back_x,median(|x_i|),Anguita dkk. 2013 Tab. 3 (nama); median(|x|) = tafsiran peneliti
+back_x_mean_abs_dev,mean absolute deviation,sinyal,back_x,(1/N) sum |x_i - mean|,Tran dkk. 2023 hlm. 9; titik pusat mean = definisi operasional
+back_x_iqr,interquartile range,sinyal,back_x,"Q3 - Q1 (np.percentile, linear)",Amjad 2021 hlm. 8
+back_x_mean,mean,sinyal,back_x,(1/N) sum x_i,Tran dkk. 2023 Pers. 1; Amjad 2021 Pers. 3
+back_x_abs_mean,absolute mean,sinyal,back_x,(1/N) sum |x_i|,Wang dkk. 2022 Tab. 3; Abbaspour dkk. 2020 Pers. 1
+back_x_mean_square,mean square,sinyal,back_x,(1/N) sum x_i^2,Wang dkk. 2022 Tab. 3
+back_x_avg_sum_sq,average sum of squares,sinyal,back_x,(1/N) sum x_i^2 (identik mean_square),Anguita 2013 Tab. 3; Tran dkk. 2023 hlm. 9
+back_x_zcr,zero crossing rate,sinyal,back_x,#{i=2..N : x_i * x_(i-1) < 0} / (N - 1),Abbaspour dkk. 2020 Pers. 5; pembagi N-1 = keputusan implementasi
+back_x_amp_peak,amplitude peak,sinyal,back_x,max(|x_i|),Wang dkk. 2022 Tab. 3
+back_x_coef_sum,coefficient sum,sinyal,back_x,sum x_i,Thakur & Biswas 2024 (nama); Σx = tafsiran peneliti
+back_x_entropy,entropy,sinyal,back_x,"-sum p_k log2 p_k, histogram 10 bin [min,max], p_k = count_k/N",Atalaa 2021 Tab. I; 10 bin = keputusan implementasi
+back_x_ar1,autoregressive coefficient,sinyal,back_x,koefisien a1 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_x_ar2,autoregressive coefficient,sinyal,back_x,koefisien a2 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_x_ar3,autoregressive coefficient,sinyal,back_x,koefisien a3 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_x_ar4,autoregressive coefficient,sinyal,back_x,koefisien a4 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_x_ar5,autoregressive coefficient,sinyal,back_x,koefisien a5 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_x_acf_lag1,autocorrelation,sinyal,back_x,"c(1)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag2,autocorrelation,sinyal,back_x,"c(2)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag3,autocorrelation,sinyal,back_x,"c(3)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag4,autocorrelation,sinyal,back_x,"c(4)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag5,autocorrelation,sinyal,back_x,"c(5)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag6,autocorrelation,sinyal,back_x,"c(6)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag7,autocorrelation,sinyal,back_x,"c(7)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag8,autocorrelation,sinyal,back_x,"c(8)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag9,autocorrelation,sinyal,back_x,"c(9)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_x_acf_lag10,autocorrelation,sinyal,back_x,"c(10)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_min,minimum,sinyal,back_y,min(x),Tran dkk. 2023 Pers. 4
+back_y_max,maximum,sinyal,back_y,max(x),Tran dkk. 2023 Pers. 4
+back_y_std,standard deviation,sinyal,back_y,"sqrt((1/N) sum (x_i - mean)^2), ddof=0",Tran dkk. 2023 Pers. 2; Amjad 2021 Pers. 4
+back_y_median_abs,median absolute value,sinyal,back_y,median(|x_i|),Anguita dkk. 2013 Tab. 3 (nama); median(|x|) = tafsiran peneliti
+back_y_mean_abs_dev,mean absolute deviation,sinyal,back_y,(1/N) sum |x_i - mean|,Tran dkk. 2023 hlm. 9; titik pusat mean = definisi operasional
+back_y_iqr,interquartile range,sinyal,back_y,"Q3 - Q1 (np.percentile, linear)",Amjad 2021 hlm. 8
+back_y_mean,mean,sinyal,back_y,(1/N) sum x_i,Tran dkk. 2023 Pers. 1; Amjad 2021 Pers. 3
+back_y_abs_mean,absolute mean,sinyal,back_y,(1/N) sum |x_i|,Wang dkk. 2022 Tab. 3; Abbaspour dkk. 2020 Pers. 1
+back_y_mean_square,mean square,sinyal,back_y,(1/N) sum x_i^2,Wang dkk. 2022 Tab. 3
+back_y_avg_sum_sq,average sum of squares,sinyal,back_y,(1/N) sum x_i^2 (identik mean_square),Anguita 2013 Tab. 3; Tran dkk. 2023 hlm. 9
+back_y_zcr,zero crossing rate,sinyal,back_y,#{i=2..N : x_i * x_(i-1) < 0} / (N - 1),Abbaspour dkk. 2020 Pers. 5; pembagi N-1 = keputusan implementasi
+back_y_amp_peak,amplitude peak,sinyal,back_y,max(|x_i|),Wang dkk. 2022 Tab. 3
+back_y_coef_sum,coefficient sum,sinyal,back_y,sum x_i,Thakur & Biswas 2024 (nama); Σx = tafsiran peneliti
+back_y_entropy,entropy,sinyal,back_y,"-sum p_k log2 p_k, histogram 10 bin [min,max], p_k = count_k/N",Atalaa 2021 Tab. I; 10 bin = keputusan implementasi
+back_y_ar1,autoregressive coefficient,sinyal,back_y,koefisien a1 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_y_ar2,autoregressive coefficient,sinyal,back_y,koefisien a2 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_y_ar3,autoregressive coefficient,sinyal,back_y,koefisien a3 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_y_ar4,autoregressive coefficient,sinyal,back_y,koefisien a4 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_y_ar5,autoregressive coefficient,sinyal,back_y,koefisien a5 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_y_acf_lag1,autocorrelation,sinyal,back_y,"c(1)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag2,autocorrelation,sinyal,back_y,"c(2)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag3,autocorrelation,sinyal,back_y,"c(3)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag4,autocorrelation,sinyal,back_y,"c(4)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag5,autocorrelation,sinyal,back_y,"c(5)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag6,autocorrelation,sinyal,back_y,"c(6)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag7,autocorrelation,sinyal,back_y,"c(7)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag8,autocorrelation,sinyal,back_y,"c(8)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag9,autocorrelation,sinyal,back_y,"c(9)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_y_acf_lag10,autocorrelation,sinyal,back_y,"c(10)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_min,minimum,sinyal,back_z,min(x),Tran dkk. 2023 Pers. 4
+back_z_max,maximum,sinyal,back_z,max(x),Tran dkk. 2023 Pers. 4
+back_z_std,standard deviation,sinyal,back_z,"sqrt((1/N) sum (x_i - mean)^2), ddof=0",Tran dkk. 2023 Pers. 2; Amjad 2021 Pers. 4
+back_z_median_abs,median absolute value,sinyal,back_z,median(|x_i|),Anguita dkk. 2013 Tab. 3 (nama); median(|x|) = tafsiran peneliti
+back_z_mean_abs_dev,mean absolute deviation,sinyal,back_z,(1/N) sum |x_i - mean|,Tran dkk. 2023 hlm. 9; titik pusat mean = definisi operasional
+back_z_iqr,interquartile range,sinyal,back_z,"Q3 - Q1 (np.percentile, linear)",Amjad 2021 hlm. 8
+back_z_mean,mean,sinyal,back_z,(1/N) sum x_i,Tran dkk. 2023 Pers. 1; Amjad 2021 Pers. 3
+back_z_abs_mean,absolute mean,sinyal,back_z,(1/N) sum |x_i|,Wang dkk. 2022 Tab. 3; Abbaspour dkk. 2020 Pers. 1
+back_z_mean_square,mean square,sinyal,back_z,(1/N) sum x_i^2,Wang dkk. 2022 Tab. 3
+back_z_avg_sum_sq,average sum of squares,sinyal,back_z,(1/N) sum x_i^2 (identik mean_square),Anguita 2013 Tab. 3; Tran dkk. 2023 hlm. 9
+back_z_zcr,zero crossing rate,sinyal,back_z,#{i=2..N : x_i * x_(i-1) < 0} / (N - 1),Abbaspour dkk. 2020 Pers. 5; pembagi N-1 = keputusan implementasi
+back_z_amp_peak,amplitude peak,sinyal,back_z,max(|x_i|),Wang dkk. 2022 Tab. 3
+back_z_coef_sum,coefficient sum,sinyal,back_z,sum x_i,Thakur & Biswas 2024 (nama); Σx = tafsiran peneliti
+back_z_entropy,entropy,sinyal,back_z,"-sum p_k log2 p_k, histogram 10 bin [min,max], p_k = count_k/N",Atalaa 2021 Tab. I; 10 bin = keputusan implementasi
+back_z_ar1,autoregressive coefficient,sinyal,back_z,koefisien a1 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_z_ar2,autoregressive coefficient,sinyal,back_z,koefisien a2 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_z_ar3,autoregressive coefficient,sinyal,back_z,koefisien a3 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_z_ar4,autoregressive coefficient,sinyal,back_z,koefisien a4 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_z_ar5,autoregressive coefficient,sinyal,back_z,koefisien a5 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+back_z_acf_lag1,autocorrelation,sinyal,back_z,"c(1)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag2,autocorrelation,sinyal,back_z,"c(2)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag3,autocorrelation,sinyal,back_z,"c(3)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag4,autocorrelation,sinyal,back_z,"c(4)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag5,autocorrelation,sinyal,back_z,"c(5)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag6,autocorrelation,sinyal,back_z,"c(6)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag7,autocorrelation,sinyal,back_z,"c(7)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag8,autocorrelation,sinyal,back_z,"c(8)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag9,autocorrelation,sinyal,back_z,"c(9)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_z_acf_lag10,autocorrelation,sinyal,back_z,"c(10)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_min,minimum,sinyal,thigh_x,min(x),Tran dkk. 2023 Pers. 4
+thigh_x_max,maximum,sinyal,thigh_x,max(x),Tran dkk. 2023 Pers. 4
+thigh_x_std,standard deviation,sinyal,thigh_x,"sqrt((1/N) sum (x_i - mean)^2), ddof=0",Tran dkk. 2023 Pers. 2; Amjad 2021 Pers. 4
+thigh_x_median_abs,median absolute value,sinyal,thigh_x,median(|x_i|),Anguita dkk. 2013 Tab. 3 (nama); median(|x|) = tafsiran peneliti
+thigh_x_mean_abs_dev,mean absolute deviation,sinyal,thigh_x,(1/N) sum |x_i - mean|,Tran dkk. 2023 hlm. 9; titik pusat mean = definisi operasional
+thigh_x_iqr,interquartile range,sinyal,thigh_x,"Q3 - Q1 (np.percentile, linear)",Amjad 2021 hlm. 8
+thigh_x_mean,mean,sinyal,thigh_x,(1/N) sum x_i,Tran dkk. 2023 Pers. 1; Amjad 2021 Pers. 3
+thigh_x_abs_mean,absolute mean,sinyal,thigh_x,(1/N) sum |x_i|,Wang dkk. 2022 Tab. 3; Abbaspour dkk. 2020 Pers. 1
+thigh_x_mean_square,mean square,sinyal,thigh_x,(1/N) sum x_i^2,Wang dkk. 2022 Tab. 3
+thigh_x_avg_sum_sq,average sum of squares,sinyal,thigh_x,(1/N) sum x_i^2 (identik mean_square),Anguita 2013 Tab. 3; Tran dkk. 2023 hlm. 9
+thigh_x_zcr,zero crossing rate,sinyal,thigh_x,#{i=2..N : x_i * x_(i-1) < 0} / (N - 1),Abbaspour dkk. 2020 Pers. 5; pembagi N-1 = keputusan implementasi
+thigh_x_amp_peak,amplitude peak,sinyal,thigh_x,max(|x_i|),Wang dkk. 2022 Tab. 3
+thigh_x_coef_sum,coefficient sum,sinyal,thigh_x,sum x_i,Thakur & Biswas 2024 (nama); Σx = tafsiran peneliti
+thigh_x_entropy,entropy,sinyal,thigh_x,"-sum p_k log2 p_k, histogram 10 bin [min,max], p_k = count_k/N",Atalaa 2021 Tab. I; 10 bin = keputusan implementasi
+thigh_x_ar1,autoregressive coefficient,sinyal,thigh_x,koefisien a1 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_x_ar2,autoregressive coefficient,sinyal,thigh_x,koefisien a2 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_x_ar3,autoregressive coefficient,sinyal,thigh_x,koefisien a3 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_x_ar4,autoregressive coefficient,sinyal,thigh_x,koefisien a4 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_x_ar5,autoregressive coefficient,sinyal,thigh_x,koefisien a5 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_x_acf_lag1,autocorrelation,sinyal,thigh_x,"c(1)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag2,autocorrelation,sinyal,thigh_x,"c(2)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag3,autocorrelation,sinyal,thigh_x,"c(3)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag4,autocorrelation,sinyal,thigh_x,"c(4)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag5,autocorrelation,sinyal,thigh_x,"c(5)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag6,autocorrelation,sinyal,thigh_x,"c(6)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag7,autocorrelation,sinyal,thigh_x,"c(7)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag8,autocorrelation,sinyal,thigh_x,"c(8)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag9,autocorrelation,sinyal,thigh_x,"c(9)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_x_acf_lag10,autocorrelation,sinyal,thigh_x,"c(10)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_min,minimum,sinyal,thigh_y,min(x),Tran dkk. 2023 Pers. 4
+thigh_y_max,maximum,sinyal,thigh_y,max(x),Tran dkk. 2023 Pers. 4
+thigh_y_std,standard deviation,sinyal,thigh_y,"sqrt((1/N) sum (x_i - mean)^2), ddof=0",Tran dkk. 2023 Pers. 2; Amjad 2021 Pers. 4
+thigh_y_median_abs,median absolute value,sinyal,thigh_y,median(|x_i|),Anguita dkk. 2013 Tab. 3 (nama); median(|x|) = tafsiran peneliti
+thigh_y_mean_abs_dev,mean absolute deviation,sinyal,thigh_y,(1/N) sum |x_i - mean|,Tran dkk. 2023 hlm. 9; titik pusat mean = definisi operasional
+thigh_y_iqr,interquartile range,sinyal,thigh_y,"Q3 - Q1 (np.percentile, linear)",Amjad 2021 hlm. 8
+thigh_y_mean,mean,sinyal,thigh_y,(1/N) sum x_i,Tran dkk. 2023 Pers. 1; Amjad 2021 Pers. 3
+thigh_y_abs_mean,absolute mean,sinyal,thigh_y,(1/N) sum |x_i|,Wang dkk. 2022 Tab. 3; Abbaspour dkk. 2020 Pers. 1
+thigh_y_mean_square,mean square,sinyal,thigh_y,(1/N) sum x_i^2,Wang dkk. 2022 Tab. 3
+thigh_y_avg_sum_sq,average sum of squares,sinyal,thigh_y,(1/N) sum x_i^2 (identik mean_square),Anguita 2013 Tab. 3; Tran dkk. 2023 hlm. 9
+thigh_y_zcr,zero crossing rate,sinyal,thigh_y,#{i=2..N : x_i * x_(i-1) < 0} / (N - 1),Abbaspour dkk. 2020 Pers. 5; pembagi N-1 = keputusan implementasi
+thigh_y_amp_peak,amplitude peak,sinyal,thigh_y,max(|x_i|),Wang dkk. 2022 Tab. 3
+thigh_y_coef_sum,coefficient sum,sinyal,thigh_y,sum x_i,Thakur & Biswas 2024 (nama); Σx = tafsiran peneliti
+thigh_y_entropy,entropy,sinyal,thigh_y,"-sum p_k log2 p_k, histogram 10 bin [min,max], p_k = count_k/N",Atalaa 2021 Tab. I; 10 bin = keputusan implementasi
+thigh_y_ar1,autoregressive coefficient,sinyal,thigh_y,koefisien a1 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_y_ar2,autoregressive coefficient,sinyal,thigh_y,koefisien a2 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_y_ar3,autoregressive coefficient,sinyal,thigh_y,koefisien a3 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_y_ar4,autoregressive coefficient,sinyal,thigh_y,koefisien a4 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_y_ar5,autoregressive coefficient,sinyal,thigh_y,koefisien a5 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_y_acf_lag1,autocorrelation,sinyal,thigh_y,"c(1)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag2,autocorrelation,sinyal,thigh_y,"c(2)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag3,autocorrelation,sinyal,thigh_y,"c(3)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag4,autocorrelation,sinyal,thigh_y,"c(4)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag5,autocorrelation,sinyal,thigh_y,"c(5)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag6,autocorrelation,sinyal,thigh_y,"c(6)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag7,autocorrelation,sinyal,thigh_y,"c(7)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag8,autocorrelation,sinyal,thigh_y,"c(8)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag9,autocorrelation,sinyal,thigh_y,"c(9)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_y_acf_lag10,autocorrelation,sinyal,thigh_y,"c(10)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_min,minimum,sinyal,thigh_z,min(x),Tran dkk. 2023 Pers. 4
+thigh_z_max,maximum,sinyal,thigh_z,max(x),Tran dkk. 2023 Pers. 4
+thigh_z_std,standard deviation,sinyal,thigh_z,"sqrt((1/N) sum (x_i - mean)^2), ddof=0",Tran dkk. 2023 Pers. 2; Amjad 2021 Pers. 4
+thigh_z_median_abs,median absolute value,sinyal,thigh_z,median(|x_i|),Anguita dkk. 2013 Tab. 3 (nama); median(|x|) = tafsiran peneliti
+thigh_z_mean_abs_dev,mean absolute deviation,sinyal,thigh_z,(1/N) sum |x_i - mean|,Tran dkk. 2023 hlm. 9; titik pusat mean = definisi operasional
+thigh_z_iqr,interquartile range,sinyal,thigh_z,"Q3 - Q1 (np.percentile, linear)",Amjad 2021 hlm. 8
+thigh_z_mean,mean,sinyal,thigh_z,(1/N) sum x_i,Tran dkk. 2023 Pers. 1; Amjad 2021 Pers. 3
+thigh_z_abs_mean,absolute mean,sinyal,thigh_z,(1/N) sum |x_i|,Wang dkk. 2022 Tab. 3; Abbaspour dkk. 2020 Pers. 1
+thigh_z_mean_square,mean square,sinyal,thigh_z,(1/N) sum x_i^2,Wang dkk. 2022 Tab. 3
+thigh_z_avg_sum_sq,average sum of squares,sinyal,thigh_z,(1/N) sum x_i^2 (identik mean_square),Anguita 2013 Tab. 3; Tran dkk. 2023 hlm. 9
+thigh_z_zcr,zero crossing rate,sinyal,thigh_z,#{i=2..N : x_i * x_(i-1) < 0} / (N - 1),Abbaspour dkk. 2020 Pers. 5; pembagi N-1 = keputusan implementasi
+thigh_z_amp_peak,amplitude peak,sinyal,thigh_z,max(|x_i|),Wang dkk. 2022 Tab. 3
+thigh_z_coef_sum,coefficient sum,sinyal,thigh_z,sum x_i,Thakur & Biswas 2024 (nama); Σx = tafsiran peneliti
+thigh_z_entropy,entropy,sinyal,thigh_z,"-sum p_k log2 p_k, histogram 10 bin [min,max], p_k = count_k/N",Atalaa 2021 Tab. I; 10 bin = keputusan implementasi
+thigh_z_ar1,autoregressive coefficient,sinyal,thigh_z,koefisien a1 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_z_ar2,autoregressive coefficient,sinyal,thigh_z,koefisien a2 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_z_ar3,autoregressive coefficient,sinyal,thigh_z,koefisien a3 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_z_ar4,autoregressive coefficient,sinyal,thigh_z,koefisien a4 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_z_ar5,autoregressive coefficient,sinyal,thigh_z,koefisien a5 OLS: x_t = a1 x_(t-1) + ... + a5 x_(t-5) + b + e_t,Bennasar dkk. 2022 Tab. 2 (orde 5); Gomaa & Khamis 2023 Pers. 4 (OLS)
+thigh_z_acf_lag1,autocorrelation,sinyal,thigh_z,"c(1)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag2,autocorrelation,sinyal,thigh_z,"c(2)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag3,autocorrelation,sinyal,thigh_z,"c(3)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag4,autocorrelation,sinyal,thigh_z,"c(4)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag5,autocorrelation,sinyal,thigh_z,"c(5)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag6,autocorrelation,sinyal,thigh_z,"c(6)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag7,autocorrelation,sinyal,thigh_z,"c(7)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag8,autocorrelation,sinyal,thigh_z,"c(8)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag9,autocorrelation,sinyal,thigh_z,"c(9)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+thigh_z_acf_lag10,autocorrelation,sinyal,thigh_z,"c(10)/c(0), c(l) = (1/N) sum_(t=1..N-l) (x_(t+l)-mean)(x_t-mean)",Gomaa & Khamis 2023 Pers. 1; Amjad 2021 Pers. 7
+back_sma,signal magnitude area,sensor,back,(1/N) sum (|x_i| + |y_i| + |z_i|),"Atalaa 2021 Tab. I (tanpa 1/3, tanpa scaling factor)"
+back_euclid_norm,euclidean norm,sensor,back,(1/N) sum sqrt(x_i^2 + y_i^2 + z_i^2),Bennasar 2022 hlm. 10; Lima 2019 Pers. 1; rata-rata = definisi operasional
+back_corr_xy,linear correlation coefficient,sensor,back,"Pearson(x,y)",Abbaspour dkk. 2020 Pers. 8
+back_corr_xz,linear correlation coefficient,sensor,back,"Pearson(x,z)",Abbaspour dkk. 2020 Pers. 8
+back_corr_yz,linear correlation coefficient,sensor,back,"Pearson(y,z)",Abbaspour dkk. 2020 Pers. 8
+back_cross_corr_xy,cross correlation,sensor,back,"cross-correlation ternormalisasi lag 0 (x,y); identik corr_xy",Thakur 2024 (nama); lag 0 = definisi operasional
+back_cross_corr_xz,cross correlation,sensor,back,"cross-correlation ternormalisasi lag 0 (x,z); identik corr_xz",Thakur 2024 (nama); lag 0 = definisi operasional
+back_cross_corr_yz,cross correlation,sensor,back,"cross-correlation ternormalisasi lag 0 (y,z); identik corr_yz",Thakur 2024 (nama); lag 0 = definisi operasional
+thigh_sma,signal magnitude area,sensor,thigh,(1/N) sum (|x_i| + |y_i| + |z_i|),"Atalaa 2021 Tab. I (tanpa 1/3, tanpa scaling factor)"
+thigh_euclid_norm,euclidean norm,sensor,thigh,(1/N) sum sqrt(x_i^2 + y_i^2 + z_i^2),Bennasar 2022 hlm. 10; Lima 2019 Pers. 1; rata-rata = definisi operasional
+thigh_corr_xy,linear correlation coefficient,sensor,thigh,"Pearson(x,y)",Abbaspour dkk. 2020 Pers. 8
+thigh_corr_xz,linear correlation coefficient,sensor,thigh,"Pearson(x,z)",Abbaspour dkk. 2020 Pers. 8
+thigh_corr_yz,linear correlation coefficient,sensor,thigh,"Pearson(y,z)",Abbaspour dkk. 2020 Pers. 8
+thigh_cross_corr_xy,cross correlation,sensor,thigh,"cross-correlation ternormalisasi lag 0 (x,y); identik corr_xy",Thakur 2024 (nama); lag 0 = definisi operasional
+thigh_cross_corr_xz,cross correlation,sensor,thigh,"cross-correlation ternormalisasi lag 0 (x,z); identik corr_xz",Thakur 2024 (nama); lag 0 = definisi operasional
+thigh_cross_corr_yz,cross correlation,sensor,thigh,"cross-correlation ternormalisasi lag 0 (y,z); identik corr_yz",Thakur 2024 (nama); lag 0 = definisi operasional

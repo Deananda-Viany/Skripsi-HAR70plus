@@ -1,0 +1,2 @@
+network,solver,learn_rate,B,C,D,A,lr_head,augmentasi,shuffle,model,seed_terpilih,iterasi_terpakai,training_time_rata2_konfigurasi,Kaya_solver,Kaya_learn_rate,Kaya_training_time,v3_solver,v3_learn_rate,v3_training_time_rata2,p1_solver,p1_learn_rate,p1_training_time_rata2,training_time_model_terpilih,durasi_detik_model_terpilih,pelatihan_pertama_sesi
+ResNet50,sgdm,0.01,0,0,1,0,head 1x,tanpa augmentasi,every-epoch,checkpoint val loss terendah,42,600,4 min 52 sec,sgdm,0.001,10 min 41 sec,sgdm,0.001,4 min 45 sec,sgdm,0.01,4 min 48 sec,4 min 52 sec,292.4,

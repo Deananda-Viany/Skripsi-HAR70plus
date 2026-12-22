@@ -1,0 +1,2 @@
+network,test_acc,test_recall,test_precision,test_f1,Kaya_acc,Kaya_recall,Kaya_precision,Kaya_f1,v3_acc,v3_recall,v3_precision,v3_f1,p1_acc,p1_recall,p1_precision,p1_f1
+Xception,88.58,84.11,84.35,84.23,90.8,87.2,87.2,87.2,89.14,84.95,85.66,85.3,88.58,84.11,84.35,84.23

@@ -1,0 +1,101 @@
+skema,model,fold,accuracy,precision,recall,f1
+1,ResNet18 + XGBoost,1,88.58,84.87,85.41,85.14
+1,ResNet18 + XGBoost,2,88.02,84.09,84.36,84.22
+1,ResNet18 + XGBoost,3,87.74,83.47,83.31,83.39
+1,ResNet18 + XGBoost,4,88.3,84.44,84.96,84.7
+1,ResNet18 + XGBoost,5,87.47,83.21,83.37,83.29
+1,ResNet18 + XGBoost,6,87.74,83.55,83.31,83.43
+1,ResNet18 + XGBoost,7,88.02,83.99,84.36,84.17
+1,ResNet18 + XGBoost,8,88.86,85.13,85.16,85.14
+1,ResNet18 + XGBoost,9,87.74,83.57,83.98,83.77
+1,ResNet18 + XGBoost,10,88.02,84.09,84.36,84.22
+2,ResNet18 + LightGBM,1,86.91,82.54,82.76,82.65
+2,ResNet18 + LightGBM,2,88.58,84.57,84.37,84.47
+2,ResNet18 + LightGBM,3,88.58,84.7,84.63,84.67
+2,ResNet18 + LightGBM,4,88.86,84.97,85.57,85.27
+2,ResNet18 + LightGBM,5,88.3,84.34,84.7,84.52
+2,ResNet18 + LightGBM,6,88.02,83.91,83.5,83.71
+2,ResNet18 + LightGBM,7,88.02,83.82,84.1,83.96
+2,ResNet18 + LightGBM,8,89.14,85.33,85.43,85.38
+2,ResNet18 + LightGBM,9,87.19,83.1,83.51,83.31
+2,ResNet18 + LightGBM,10,88.3,84.18,84.44,84.31
+3,Xception + XGBoost,1,87.74,83.26,81.78,82.51
+3,Xception + XGBoost,2,87.19,82.45,80.8,81.61
+3,Xception + XGBoost,3,88.02,83.72,82.49,83.1
+3,Xception + XGBoost,4,87.74,83.42,82.71,83.07
+3,Xception + XGBoost,5,88.02,83.96,82.46,83.2
+3,Xception + XGBoost,6,87.19,82.44,81.39,81.92
+3,Xception + XGBoost,7,86.63,82.08,80.52,81.29
+3,Xception + XGBoost,8,86.91,81.98,80.79,81.38
+3,Xception + XGBoost,9,87.19,82.42,81.65,82.04
+3,Xception + XGBoost,10,88.02,84.01,81.79,82.88
+4,Xception + LightGBM,1,88.02,83.79,82.38,83.08
+4,Xception + LightGBM,2,87.74,83.34,82.45,82.89
+4,Xception + LightGBM,3,87.74,83.31,82.27,82.78
+4,Xception + LightGBM,4,87.47,83.1,81.85,82.47
+4,Xception + LightGBM,5,88.58,84.86,82.85,83.84
+4,Xception + LightGBM,6,87.74,83.25,82.38,82.81
+4,Xception + LightGBM,7,87.19,82.47,81.06,81.76
+4,Xception + LightGBM,8,88.02,83.89,81.38,82.62
+4,Xception + LightGBM,9,88.02,84.01,81.79,82.88
+4,Xception + LightGBM,10,88.02,83.88,82.38,83.12
+5,ResNet50 + XGBoost,1,88.3,84.17,84.21,84.19
+5,ResNet50 + XGBoost,2,87.74,83.4,83.57,83.48
+5,ResNet50 + XGBoost,3,88.3,84.17,83.95,84.06
+5,ResNet50 + XGBoost,4,87.47,82.78,82.11,82.44
+5,ResNet50 + XGBoost,5,88.02,83.77,83.16,83.47
+5,ResNet50 + XGBoost,6,88.3,84.26,84.36,84.31
+5,ResNet50 + XGBoost,7,87.74,83.48,83.38,83.43
+5,ResNet50 + XGBoost,8,88.02,83.82,83.76,83.79
+5,ResNet50 + XGBoost,9,88.3,84.19,83.62,83.9
+5,ResNet50 + XGBoost,10,86.63,81.88,81.45,81.66
+6,ResNet50 + LightGBM,1,88.02,83.74,84.02,83.88
+6,ResNet50 + LightGBM,2,87.74,83.54,83.49,83.51
+6,ResNet50 + LightGBM,3,88.58,84.51,84.82,84.66
+6,ResNet50 + LightGBM,4,87.19,82.52,82.51,82.52
+6,ResNet50 + LightGBM,5,87.74,83.3,83.23,83.27
+6,ResNet50 + LightGBM,6,87.47,83.27,83.63,83.45
+6,ResNet50 + LightGBM,7,86.63,81.8,81.71,81.75
+6,ResNet50 + LightGBM,8,87.47,83.03,83.04,83.03
+6,ResNet50 + LightGBM,9,87.74,83.31,83.49,83.4
+6,ResNet50 + LightGBM,10,87.74,83.46,83.57,83.52
+10,Statistik + XGBoost,1,91.09,87.95,87.61,87.78
+10,Statistik + XGBoost,2,91.64,88.86,87.81,88.33
+10,Statistik + XGBoost,3,91.36,88.31,87.8,88.05
+10,Statistik + XGBoost,4,90.53,87.43,86.55,86.99
+10,Statistik + XGBoost,5,90.25,86.72,85.35,86.03
+10,Statistik + XGBoost,6,91.09,88.15,87.01,87.58
+10,Statistik + XGBoost,7,90.53,87.28,85.69,86.48
+10,Statistik + XGBoost,8,91.09,87.93,87.27,87.6
+10,Statistik + XGBoost,9,90.53,87.04,86.89,86.96
+10,Statistik + XGBoost,10,91.92,89.45,88.41,88.93
+11,Statistik + LightGBM,1,90.25,86.77,86.36,86.56
+11,Statistik + LightGBM,2,90.81,87.78,86.22,86.99
+11,Statistik + LightGBM,3,90.25,86.78,85.95,86.36
+11,Statistik + LightGBM,4,91.09,87.91,86.75,87.33
+11,Statistik + LightGBM,5,89.97,87.05,85.16,86.09
+11,Statistik + LightGBM,6,89.14,85.33,83.83,84.57
+11,Statistik + LightGBM,7,89.97,86.62,84.82,85.71
+11,Statistik + LightGBM,8,90.25,87.03,85.5,86.26
+11,Statistik + LightGBM,9,90.81,87.6,86.22,86.9
+11,Statistik + LightGBM,10,89.97,86.61,85.83,86.22
+12,Baseline XGBoost,1,86.07,82.59,78.46,80.47
+12,Baseline XGBoost,2,83.84,79.01,75.26,77.09
+12,Baseline XGBoost,3,87.47,85.63,79.2,82.29
+12,Baseline XGBoost,4,86.35,83.37,78.98,81.12
+12,Baseline XGBoost,5,87.19,84.53,79.46,81.92
+12,Baseline XGBoost,6,84.12,80.4,74.42,77.29
+12,Baseline XGBoost,7,86.07,82.04,78.98,80.48
+12,Baseline XGBoost,8,85.79,83.01,77.67,80.25
+12,Baseline XGBoost,9,85.24,80.46,76.53,78.45
+12,Baseline XGBoost,10,85.79,82.52,77.07,79.7
+13,Baseline LightGBM,1,86.07,81.92,78.12,79.97
+13,Baseline LightGBM,2,84.96,81.65,76.86,79.18
+13,Baseline LightGBM,3,85.24,81.72,77.05,79.32
+13,Baseline LightGBM,4,84.68,80.96,76.59,78.71
+13,Baseline LightGBM,5,86.35,83.36,78.13,80.66
+13,Baseline LightGBM,6,84.96,80.66,76.52,78.54
+13,Baseline LightGBM,7,85.24,80.89,77.39,79.1
+13,Baseline LightGBM,8,86.35,82.78,77.94,80.29
+13,Baseline LightGBM,9,84.96,79.94,75.74,77.78
+13,Baseline LightGBM,10,84.12,79.73,75.27,77.44

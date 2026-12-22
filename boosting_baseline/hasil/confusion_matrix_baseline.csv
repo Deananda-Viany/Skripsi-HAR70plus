@@ -1,0 +1,19 @@
+skema,nama,aktual,prediksi,jumlah
+12,Baseline XGBoost,walking,walking,109
+12,Baseline XGBoost,walking,shuffling,8
+12,Baseline XGBoost,walking,standing,7
+12,Baseline XGBoost,shuffling,walking,13
+12,Baseline XGBoost,shuffling,shuffling,31
+12,Baseline XGBoost,shuffling,standing,19
+12,Baseline XGBoost,standing,walking,1
+12,Baseline XGBoost,standing,shuffling,2
+12,Baseline XGBoost,standing,standing,169
+13,Baseline LightGBM,walking,walking,108
+13,Baseline LightGBM,walking,shuffling,10
+13,Baseline LightGBM,walking,standing,6
+13,Baseline LightGBM,shuffling,walking,16
+13,Baseline LightGBM,shuffling,shuffling,27
+13,Baseline LightGBM,shuffling,standing,20
+13,Baseline LightGBM,standing,walking,1
+13,Baseline LightGBM,standing,shuffling,2
+13,Baseline LightGBM,standing,standing,169

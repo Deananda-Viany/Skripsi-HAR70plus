@@ -1,0 +1,4 @@
+network,solver,learn_rate,seed_terpilih,iterasi_terpakai,training_time_rata2_konfigurasi,Kaya_solver,Kaya_learn_rate,Kaya_training_time,training_time_model_terpilih,pelatihan_pertama_sesi
+ResNet18,sgdm,0.01,42,300,2 min 40 sec,sgdm,0.01,3 min 18 sec,3 min 1 sec,ya
+Xception,adam,0.0001,44,140,13 min 9 sec,sgdm,0.01,9 min 48 sec,13 min 9 sec,
+ResNet50,sgdm,0.01,44,340,4 min 48 sec,sgdm,0.001,10 min 41 sec,4 min 43 sec,

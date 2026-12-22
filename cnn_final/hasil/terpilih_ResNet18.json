@@ -1,0 +1,14 @@
+{
+  "network": "ResNet18",
+  "solver": "sgdm",
+  "learn_rate": 0.01,
+  "B": 0,
+  "C": 1,
+  "D": 1,
+  "A": 0,
+  "seed": 43,
+  "jumlah_kandidat_seri": 1,
+  "mode_uji": false,
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.30"
+}
