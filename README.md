@@ -50,15 +50,16 @@ Dataset **tidak disertakan** di repositori ini. Unduh dari tautan di atas, lalu 
 ├── split_har70.csv      pembagian training / validation / testing
 ├── scalogram_index.csv  indeks citra scalogram
 ├── cnn_putaran1/        hasil tahap 1 fine-tuning CNN
-├── cnn_final/           hasil tahap 2, model akhir, indeks fitur GAP
+├── cnn_final/           hasil tahap 2 dan indeks fitur GAP
 ├── hasil_fold_cnn/      hasil CNN per fold
 ├── fitur_statistik/     daftar dan sumber 190 fitur statistik
 ├── boosting/            hasil skema 1–6 dan 10–11
 ├── boosting_baseline/   hasil skema 12–13 dan tabel 13 skema
-└── evaluasi_fold/       hasil evaluasi 10 model per fold
+├── evaluasi_fold/       hasil evaluasi 10 model per fold
+└── gambar/              contoh sinyal dan scalogram (Gambar 4.1–4.2)
 ```
 
-File berukuran besar **tidak disertakan**: dataset HAR70+, 2.402 citra *scalogram* (dibuat oleh kode 02), file model CNN (dibuat oleh kode 03), serta file fitur GAP dan fitur statistik (dibuat oleh kode 03_3 dan 04). Seluruh file tersebut dapat dibuat ulang dengan menjalankan kode sesuai urutan.
+File berukuran besar tidak disertakan: dataset HAR70+, 2.402 citra scalogram (dibuat oleh kode 02), file model CNN dan file fitur GAP (dibuat oleh kode 03_1 dan 03_3), serta file input baseline (dibuat oleh kode 06). Seluruh file tersebut dapat dibuat ulang dengan menjalankan kode sesuai urutan.
 
 ## Lingkungan
 
